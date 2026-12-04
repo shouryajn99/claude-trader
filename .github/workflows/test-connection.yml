@@ -1,0 +1,21 @@
+name: Test Alpaca connection
+
+on:
+  workflow_dispatch:   # run manually from the Actions tab
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      ALPACA_PAPER: ${{ secrets.ALPACA_PAPER }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python trade.py account
+      - run: python trade.py clock
+      - run: python trade.py positions

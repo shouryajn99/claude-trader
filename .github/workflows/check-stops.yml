@@ -1,0 +1,26 @@
+name: Check stops
+
+# Sells any position at -8% or +15% (rules in trade.py).
+# Runs twice each US trading day: ~30 min after open and ~1 h before close.
+# Times are UTC and set for US winter time (EST). Shift by -1 h in March.
+on:
+  schedule:
+    - cron: "7 15 * * 1-5"   # 10:07 ET / 00:07 JST
+    - cron: "3 20 * * 1-5"   # 15:03 ET / 05:03 JST
+  workflow_dispatch:
+
+jobs:
+  stops:
+    runs-on: ubuntu-latest
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      ALPACA_PAPER: ${{ secrets.ALPACA_PAPER }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python trade.py clock
+      - run: python trade.py check-stops
