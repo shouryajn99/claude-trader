@@ -12,6 +12,7 @@ Usage:
   python trade.py buy NVDA 10        # buy $10 of NVDA (fractional)
   python trade.py sell NVDA          # close the whole NVDA position
   python trade.py check-stops        # sell anything at -8% or +15%
+  python trade.py quote SPY          # latest price of a ticker
 """
 import argparse
 import json
@@ -117,6 +118,15 @@ def cmd_sell(c, args):
          "order_id": order.id, "status": str(order.status)})
 
 
+def cmd_quote(c, args):
+    from alpaca.data.historical import StockHistoricalDataClient
+    from alpaca.data.requests import StockLatestTradeRequest
+    d = StockHistoricalDataClient(os.environ["ALPACA_API_KEY"], os.environ["ALPACA_SECRET_KEY"])
+    sym = args.symbol.upper()
+    t = d.get_stock_latest_trade(StockLatestTradeRequest(symbol_or_symbols=sym))[sym]
+    out({"ok": True, "symbol": sym, "price": float(t.price), "time": t.timestamp})
+
+
 def cmd_check_stops(c, _):
     sold = []
     for p in position_rows(c):
@@ -137,11 +147,13 @@ def main():
     b.add_argument("dollars")
     s = sub.add_parser("sell")
     s.add_argument("symbol")
+    q = sub.add_parser("quote")
+    q.add_argument("symbol")
     args = ap.parse_args()
 
     handlers = {"account": cmd_account, "positions": cmd_positions,
                 "clock": cmd_clock, "orders": cmd_orders, "buy": cmd_buy,
-                "sell": cmd_sell, "check-stops": cmd_check_stops}
+                "sell": cmd_sell, "quote": cmd_quote, "check-stops": cmd_check_stops}
     try:
         handlers[args.cmd](get_client(), args)
     except SystemExit:
