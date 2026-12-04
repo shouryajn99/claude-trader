@@ -1,0 +1,46 @@
+name: Place trade
+
+# Manual trades from the GitHub app or website.
+# Actions tab -> Place trade -> Run workflow -> fill in the boxes.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "buy, sell, or status"
+        required: true
+        type: choice
+        options: [status, buy, sell]
+        default: status
+      symbol:
+        description: "Ticker, e.g. NVDA (not needed for status)"
+        required: false
+        default: ""
+      dollars:
+        description: "Dollars to buy, e.g. 10 (buy only)"
+        required: false
+        default: ""
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      ALPACA_PAPER: ${{ secrets.ALPACA_PAPER }}
+      ACTION: ${{ inputs.action }}
+      SYMBOL: ${{ inputs.symbol }}
+      DOLLARS: ${{ inputs.dollars }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Run
+        run: |
+          case "$ACTION" in
+            buy)  python trade.py buy "$SYMBOL" "$DOLLARS" ;;
+            sell) python trade.py sell "$SYMBOL" ;;
+          esac
+          echo "--- account ---";   python trade.py account
+          echo "--- positions ---"; python trade.py positions
