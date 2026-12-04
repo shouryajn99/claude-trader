@@ -3,9 +3,9 @@
 > **Two experiments, two separate $200 Alpaca paper accounts, both started 2026-12-04:**
 > 1. **Copy trading** (this file's rules) — MANUAL. Claude researches weekly in chat and
 >    tells the user what to enter in the "Place trade" workflow. Stops run via
->    `check-stops.yml`. Secrets: `ALPACA_API_KEY` / `ALPACA_SECRET_KEY`. Log: `memory/journal.md`.
+>    `check-stops.yml`. Alpaca "Claude Trading" PA3ESQ328 (also the Alpaca connector). Secrets: `ALPACA_API_KEY` / `ALPACA_SECRET_KEY`. Log: `memory/journal.md`.
 > 2. **Day trading** — fully automated, rules-only opening-range breakout in `daytrade.py`,
->    run every 15 min by `daytrade.yml`. Secrets: `DT_ALPACA_API_KEY` / `DT_ALPACA_SECRET_KEY`.
+>    run every 15 min by `daytrade.yml`. Alpaca "Day Trading" PA3HY67BK. Secrets: `DT_ALPACA_API_KEY` / `DT_ALPACA_SECRET_KEY`.
 >    Log: `memory/daytrade-log.md` (committed by the bot). Claude does NOT trade this account;
 >    on the weekly run, just read its log and status and report both side by side vs SPY.
 

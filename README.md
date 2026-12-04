@@ -24,6 +24,7 @@ purchases by US politicians and large funds, using Alpaca's paper account.
 | Code | `trade.py` | `daytrade.py` |
 | Secrets | `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` | `DT_ALPACA_API_KEY`, `DT_ALPACA_SECRET_KEY` |
 | Log | `memory/journal.md` | `memory/daytrade-log.md` |
+| Alpaca account | "Claude Trading" PA3ESQ328 | "Day Trading" PA3HY67BK |
 
 Both need `ALPACA_PAPER=true`. Benchmark for both: SPY from 2026-12-04 ($739.22).
 
