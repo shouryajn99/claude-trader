@@ -15,4 +15,16 @@ purchases by US politicians and large funds, using Alpaca's paper account.
    - `ALPACA_PAPER=true`
 3. Test: `python trade.py account`
 
+## Two experiments (separate $200 paper accounts)
+
+| | Copy trading | Day trading |
+|---|---|---|
+| Strategy | Copy disclosed Congress/fund buys, hold weeks | Opening-range breakout, flat by 15:30 ET |
+| Runs | Weekly, manual (Place trade workflow) | Every 15 min, automatic (`daytrade.yml`) |
+| Code | `trade.py` | `daytrade.py` |
+| Secrets | `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` | `DT_ALPACA_API_KEY`, `DT_ALPACA_SECRET_KEY` |
+| Log | `memory/journal.md` | `memory/daytrade-log.md` |
+
+Both need `ALPACA_PAPER=true`. Benchmark for both: SPY from 2026-12-04 ($739.22).
+
 Paper trading only. Not financial advice.

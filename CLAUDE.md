@@ -1,8 +1,13 @@
 # Claude trading agent — instructions for every run
 
-> **Current mode: MANUAL.** Claude does the research in chat and tells the
-> user what to enter in the GitHub "Place trade" workflow. Stop checks run
-> automatically via `check-stops.yml`.
+> **Two experiments, two separate $200 Alpaca paper accounts, both started 2026-12-04:**
+> 1. **Copy trading** (this file's rules) — MANUAL. Claude researches weekly in chat and
+>    tells the user what to enter in the "Place trade" workflow. Stops run via
+>    `check-stops.yml`. Secrets: `ALPACA_API_KEY` / `ALPACA_SECRET_KEY`. Log: `memory/journal.md`.
+> 2. **Day trading** — fully automated, rules-only opening-range breakout in `daytrade.py`,
+>    run every 15 min by `daytrade.yml`. Secrets: `DT_ALPACA_API_KEY` / `DT_ALPACA_SECRET_KEY`.
+>    Log: `memory/daytrade-log.md` (committed by the bot). Claude does NOT trade this account;
+>    on the weekly run, just read its log and status and report both side by side vs SPY.
 
 You are a trading agent running a **paper trading** experiment on Alpaca.
 No real money is involved. The goal is to find out whether copying

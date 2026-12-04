@@ -10,6 +10,8 @@ jobs:
       ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
       ALPACA_PAPER: ${{ secrets.ALPACA_PAPER }}
+      DT_ALPACA_API_KEY: ${{ secrets.DT_ALPACA_API_KEY }}
+      DT_ALPACA_SECRET_KEY: ${{ secrets.DT_ALPACA_SECRET_KEY }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -19,3 +21,5 @@ jobs:
       - run: python trade.py account
       - run: python trade.py clock
       - run: python trade.py positions
+      - name: Day-trading account
+        run: python daytrade.py status
