@@ -20,8 +20,8 @@ jobs:
   run:
     runs-on: ubuntu-latest
     env:
-      DT_ALPACA_API_KEY: ${{ secrets.DT_ALPACA_API_KEY }}
-      DT_ALPACA_SECRET_KEY: ${{ secrets.DT_ALPACA_SECRET_KEY }}
+      DT_ALPACA_API_KEY: ${{ secrets.DT_ALPACA_KEY }}
+      DT_ALPACA_SECRET_KEY: ${{ secrets.DT_ALPACA_SECRET }}
       ALPACA_PAPER: ${{ secrets.ALPACA_PAPER }}
     steps:
       - uses: actions/checkout@v5
