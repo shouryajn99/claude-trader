@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Rules-only opening-range breakout (ORB) day-trading bot. PAPER ONLY.
 
-Runs every 15 minutes during US market hours from GitHub Actions
-(.github/workflows/daytrade.yml). Uses its OWN Alpaca paper account
+Started once each weekday shortly before the US open by GitHub Actions
+(.github/workflows/daytrade.yml) and checks every minute inside that one run.
+A backup workflow (daytrade-safety.yml) closes anything still open near the close. Uses its OWN Alpaca paper account
 (DT_ALPACA_API_KEY / DT_ALPACA_SECRET_KEY), separate from the copy-trading one.
 
 The rule, once per day at most:
@@ -12,11 +13,13 @@ The rule, once per day at most:
      and the stop distance is sensible (0.2%-3% of price).
   3. Buy the strongest breakout with 90% of equity (fractional, market order).
   4. Stop = OR midpoint. Target = 2x the risk above entry.
-  5. Sell at the stop, the target, or 15:30 ET, whichever comes first.
+  5. Sell at the stop, the target, or 15:10 ET, whichever comes first.
      Never hold overnight.
 
 Usage:
-  python daytrade.py run       # what the scheduled job runs (entry or manage)
+  python daytrade.py loop      # the daily job: wait for the open, check every minute
+  python daytrade.py run       # one single check (entry or manage)
+  python daytrade.py flatten   # backup: close everything if past FLAT_BY
   python daytrade.py status    # account, positions, day-trade count
   python daytrade.py scan      # show today's candidates without trading
 """
@@ -24,6 +27,7 @@ import argparse
 import json
 import os
 import sys
+import time as _time
 from datetime import datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
@@ -35,7 +39,10 @@ OR_MINUTES = 15
 BAR_MINUTES = 5
 ENTRY_START = time(9, 50)
 ENTRY_END = time(11, 30)
-FLAT_BY = time(15, 30)       # two 15-min runs remain before the close in case one is late
+FLAT_BY = time(15, 10)       # keeps the whole day inside GitHub's 6-hour job limit
+CHECK_EVERY_S = 60
+MAX_WAIT_FOR_OPEN_MIN = 45   # a run started earlier than this before the open just exits
+LOOP_HARD_STOP_MIN = 350     # never run longer than this (job limit is 360)
 POSITION_PCT = 0.90          # use 90% of equity on the one trade
 TARGET_R = 2.0               # target = entry + 2 x risk
 MIN_RISK_PCT = 0.002         # stop must be at least 0.2% below entry
@@ -171,6 +178,7 @@ def cmd_scan(tc, data, _):
 
 
 def manage(tc, data, now, day_open, positions):
+    results = []
     for p in positions:
         sym, entry, price = p.symbol, float(p.avg_entry_price), float(p.current_price)
         bars = fetch_bars(data, [sym], day_open, now)[sym]
@@ -188,32 +196,29 @@ def manage(tc, data, now, day_open, positions):
             pl = (price / entry - 1) * 100
             log(f"- {now:%Y-%m-%d %H:%M} ET SELL {sym} @ ~{price:.2f} ({reason}); "
                 f"entry {entry:.2f}, stop {stop}, target {target}, P/L {pl:+.2f}%")
-            out({"ok": True, "action": "sell", "symbol": sym, "reason": reason, "pl_pct": round(pl, 2)})
+            results.append({"ok": True, "action": "sell", "symbol": sym, "reason": reason,
+                            "pl_pct": round(pl, 2)})
         else:
-            out({"ok": True, "action": "hold", "symbol": sym, "price": price,
-                 "stop": stop, "target": target})
+            results.append({"ok": True, "action": "hold", "symbol": sym, "price": price,
+                            "stop": stop, "target": target})
+    return results
 
 
 def enter(tc, data, now, day_open):
     if not (ENTRY_START <= now.time() <= ENTRY_END):
-        out({"ok": True, "action": "none", "why": "outside entry window"})
-        return
+        return {"ok": True, "action": "none", "why": "outside entry window"}
     if traded_today(tc, day_open):
-        out({"ok": True, "action": "none", "why": "already traded today"})
-        return
+        return {"ok": True, "action": "none", "why": "already traded today"}
     acct = tc.get_account()
     if int(acct.daytrade_count or 0) >= MAX_DAY_TRADES:
-        out({"ok": True, "action": "none", "why": f"{acct.daytrade_count} day trades in last 5 days"})
-        return
+        return {"ok": True, "action": "none", "why": f"{acct.daytrade_count} day trades in last 5 days"}
     best, plans = pick(fetch_bars(data, WATCHLIST, day_open, now), day_open, now)
     if not best:
-        out({"ok": True, "action": "none", "why": "no breakout yet"})
-        return
+        return {"ok": True, "action": "none", "why": "no breakout yet"}
     p = plans[best]
     dollars = round(min(float(acct.cash), float(acct.equity) * POSITION_PCT), 2)
     if dollars < 1:
-        out({"ok": True, "action": "none", "why": "not enough cash"})
-        return
+        return {"ok": True, "action": "none", "why": "not enough cash"}
     from alpaca.trading.enums import OrderSide, TimeInForce
     from alpaca.trading.requests import MarketOrderRequest
     order = tc.submit_order(MarketOrderRequest(symbol=best, notional=dollars, side=OrderSide.BUY,
@@ -221,8 +226,8 @@ def enter(tc, data, now, day_open):
     log(f"\n## {now:%Y-%m-%d} (ET)\n- {now:%H:%M} ET BUY {best} ${dollars:.2f} @ ~{p['entry_est']} "
         f"(OR {p['or_low']}-{p['or_high']}, breakout +{p['breakout_pct']}%, stop {p['stop']}, "
         f"target {p['target']}); other candidates: {', '.join(s for s in plans if s != best) or 'none'}")
-    out({"ok": True, "action": "buy", "symbol": best, "notional": dollars, "plan": p,
-         "order_id": order.id})
+    return {"ok": True, "action": "buy", "symbol": best, "notional": dollars, "plan": p,
+            "order_id": order.id}
 
 
 def cmd_run(tc, data, _):
@@ -233,19 +238,89 @@ def cmd_run(tc, data, _):
     now = datetime.now(NY)
     day_open = today_open(now)
     positions = tc.get_all_positions()
-    if positions:
-        manage(tc, data, now, day_open, positions)
-    else:
-        enter(tc, data, now, day_open)
+    out(manage(tc, data, now, day_open, positions) if positions else enter(tc, data, now, day_open))
+
+
+def cmd_loop(tc, data, _):
+    started = datetime.now(NY)
+    clock = tc.get_clock()
+    if not clock.is_open:
+        wait = (clock.next_open - datetime.now(clock.next_open.tzinfo)).total_seconds()
+        if wait > MAX_WAIT_FOR_OPEN_MIN * 60:
+            out({"ok": True, "action": "none", "why": "too early, a later run will start the day",
+                 "next_open": clock.next_open})
+            return
+        print(f"waiting {wait/60:.1f} min for the open", flush=True)
+        _time.sleep(max(0, wait) + 5)
+    hard_stop = started + timedelta(minutes=LOOP_HARD_STOP_MIN)
+    last_note = None
+    bought = False
+    while True:
+        now = datetime.now(NY)
+        if now >= hard_stop or now.time() >= time(15, 55):
+            for p in tc.get_all_positions():   # never leave a position behind
+                tc.close_position(p.symbol)
+                log(f"- {now:%Y-%m-%d %H:%M} ET SELL {p.symbol} @ ~{float(p.current_price):.2f} "
+                    f"(time limit); entry {float(p.avg_entry_price):.2f}, "
+                    f"P/L {float(p.unrealized_plpc)*100:+.2f}%")
+            print("loop: time limit reached", flush=True)
+            break
+        day_open = today_open(now)
+        try:
+            positions = tc.get_all_positions()
+            if positions:
+                res = manage(tc, data, now, day_open, positions)
+                if any(r["action"] == "sell" for r in res):
+                    out(res)
+                    break          # one trade a day: done
+                note = f"holding {', '.join(r['symbol'] for r in res)}"
+            else:
+                if now.time() > ENTRY_END and not bought:
+                    print("loop: entry window over, no trade today", flush=True)
+                    break
+                res = enter(tc, data, now, day_open)
+                if res["action"] == "buy":
+                    out(res)
+                    bought = True
+                elif res["why"] == "already traded today" and bought:
+                    note = "waiting for the buy to show as a position"
+                    res = None
+                elif res["why"] == "already traded today":
+                    out(res)
+                    break
+                if res is not None:
+                    note = res.get("why", res["action"])
+        except Exception as e:   # one bad minute (API hiccup) must not kill the day
+            note = f"error: {type(e).__name__}: {e}"
+        if note != last_note or now.minute % 15 == 0:
+            print(f"{now:%H:%M} ET {note}", flush=True)
+            last_note = note
+        _time.sleep(CHECK_EVERY_S)
+
+
+def cmd_flatten(tc, data, _):
+    clock = tc.get_clock()
+    now = datetime.now(NY)
+    if not clock.is_open or now.time() < FLAT_BY:
+        out({"ok": True, "action": "none", "why": "market closed or before FLAT_BY"})
+        return
+    sold = []
+    for p in tc.get_all_positions():
+        tc.close_position(p.symbol)
+        log(f"- {now:%Y-%m-%d %H:%M} ET SELL {p.symbol} @ ~{float(p.current_price):.2f} "
+            f"(backup flatten); entry {float(p.avg_entry_price):.2f}, P/L {float(p.unrealized_plpc)*100:+.2f}%")
+        sold.append(p.symbol)
+    out({"ok": True, "action": "flatten", "sold": sold})
 
 
 def main():
     ap = argparse.ArgumentParser(description="Paper-only ORB day-trading bot")
-    ap.add_argument("cmd", choices=["run", "status", "scan"])
+    ap.add_argument("cmd", choices=["run", "loop", "flatten", "status", "scan"])
     args = ap.parse_args()
     tc, data = clients()
     try:
-        {"run": cmd_run, "status": cmd_status, "scan": cmd_scan}[args.cmd](tc, data, args)
+        {"run": cmd_run, "loop": cmd_loop, "flatten": cmd_flatten,
+         "status": cmd_status, "scan": cmd_scan}[args.cmd](tc, data, args)
     except SystemExit:
         raise
     except Exception as e:

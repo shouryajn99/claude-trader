@@ -1,12 +1,15 @@
 name: Day trade (ORB bot)
 
-# Rules-only opening-range breakout bot on its OWN paper account.
-# Runs every 15 min, 13:00-20:59 UTC on weekdays. That covers US market hours
-# in both winter (14:30-21:00 UTC) and summer (13:30-20:00 UTC); the script
-# checks the real market clock and does nothing when closed.
+# One run per trading day. It starts a few minutes before the US open,
+# waits for 9:30 ET, then checks prices every minute inside this single job
+# (no reliance on GitHub's busy scheduler for timing).
+# Start times are 13:25/13:40/14:25/14:40 UTC so one lands just before the
+# open in both US winter (open 14:30 UTC) and summer (13:30 UTC). Runs that
+# start more than 45 min early exit at once; a run that arrives while another
+# is going waits in the queue and then finds the day already done.
 on:
   schedule:
-    - cron: "*/15 13-20 * * 1-5"
+    - cron: "25,40 13,14 * * 1-5"
   workflow_dispatch:
 
 concurrency:
@@ -19,6 +22,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 358
     env:
       DT_ALPACA_API_KEY: ${{ secrets.DT_ALPACA_KEY }}
       DT_ALPACA_SECRET_KEY: ${{ secrets.DT_ALPACA_SECRET }}
@@ -30,8 +34,9 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python daytrade.py run
+      - run: python daytrade.py loop
       - name: Save log if it changed
+        if: always()
         run: |
           if [ -n "$(git status --porcelain memory/daytrade-log.md)" ]; then
             git config user.name "daytrade-bot"

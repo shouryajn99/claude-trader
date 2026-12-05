@@ -19,8 +19,8 @@ purchases by US politicians and large funds, using Alpaca's paper account.
 
 | | Copy trading | Day trading |
 |---|---|---|
-| Strategy | Copy disclosed Congress/fund buys, hold weeks | Opening-range breakout, flat by 15:30 ET |
-| Runs | Weekly, manual (Place trade workflow) | Every 15 min, automatic (`daytrade.yml`) |
+| Strategy | Copy disclosed Congress/fund buys, hold weeks | Opening-range breakout, flat by 15:10 ET |
+| Runs | Weekly, manual (Place trade workflow) | Once a day, checks every minute (`daytrade.yml`), backup close (`daytrade-safety.yml`) |
 | Code | `trade.py` | `daytrade.py` |
 | Secrets | `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` | `DT_ALPACA_KEY`, `DT_ALPACA_SECRET` |
 | Log | `memory/journal.md` | `memory/daytrade-log.md` |
