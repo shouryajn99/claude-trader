@@ -27,6 +27,7 @@ jobs:
       ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
       ALPACA_PAPER: ${{ secrets.ALPACA_PAPER }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
       ACTION: ${{ inputs.action }}
       SYMBOL: ${{ inputs.symbol }}
       DOLLARS: ${{ inputs.dollars }}
@@ -45,3 +46,9 @@ jobs:
           echo "--- account ---";   python trade.py account
           echo "--- positions ---"; python trade.py positions
           echo "--- SPY ---";       python trade.py quote SPY
+      - name: Alert on failure
+        if: failure()
+        run: |
+          [ -z "$DISCORD_WEBHOOK_URL" ] && exit 0
+          curl -s -H "Content-Type: application/json" -X POST "$DISCORD_WEBHOOK_URL" \
+            -d "{\"content\": \"⚠️ $GITHUB_WORKFLOW failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}"

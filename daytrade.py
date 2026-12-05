@@ -28,6 +28,8 @@ import json
 import os
 import sys
 import time as _time
+
+import notify
 from datetime import datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
@@ -156,6 +158,7 @@ def log(line):
         if new:
             f.write("# Day-trading log (ORB bot, separate paper account)\n\n")
         f.write(line.rstrip() + "\n")
+    notify.send("📈 Day bot: " + line.strip().lstrip("#- ").replace("\n", " "))
 
 
 def today_open(now_ny):
@@ -277,6 +280,7 @@ def cmd_loop(tc, data, _):
             else:
                 if now.time() > ENTRY_END and not bought:
                     print("loop: entry window over, no trade today", flush=True)
+                    notify.send(f"📈 Day bot: no breakout today ({now:%Y-%m-%d}), no trade.")
                     break
                 res = enter(tc, data, now, day_open)
                 if res["action"] == "buy":

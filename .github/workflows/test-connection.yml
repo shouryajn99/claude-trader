@@ -10,6 +10,7 @@ jobs:
       ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
       ALPACA_PAPER: ${{ secrets.ALPACA_PAPER }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
       DT_ALPACA_API_KEY: ${{ secrets.DT_ALPACA_KEY }}
       DT_ALPACA_SECRET_KEY: ${{ secrets.DT_ALPACA_SECRET }}
     steps:
@@ -23,3 +24,9 @@ jobs:
       - run: python trade.py positions
       - name: Day-trading account
         run: python daytrade.py status
+      - name: Alert on failure
+        if: failure()
+        run: |
+          [ -z "$DISCORD_WEBHOOK_URL" ] && exit 0
+          curl -s -H "Content-Type: application/json" -X POST "$DISCORD_WEBHOOK_URL" \
+            -d "{\"content\": \"⚠️ $GITHUB_WORKFLOW failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}"

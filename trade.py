@@ -19,6 +19,7 @@ import json
 import os
 import sys
 
+import notify
 from alpaca.trading.client import TradingClient
 from alpaca.trading.enums import OrderSide, QueryOrderStatus, TimeInForce
 from alpaca.trading.requests import GetOrdersRequest, MarketOrderRequest
@@ -104,6 +105,7 @@ def cmd_buy(c, args):
     order = c.submit_order(MarketOrderRequest(
         symbol=symbol, notional=dollars, side=OrderSide.BUY,
         time_in_force=TimeInForce.DAY))
+    notify.send(f"🏛️ Copy bot: BUY {symbol} ${dollars:.2f} ({order.status})")
     out({"ok": True, "action": "buy", "symbol": symbol, "notional": dollars,
          "order_id": order.id, "status": str(order.status)})
 
@@ -114,6 +116,7 @@ def cmd_sell(c, args):
     if symbol not in held:
         fail(f"No {symbol} position to sell. Short selling is not allowed.")
     order = c.close_position(symbol)
+    notify.send(f"🏛️ Copy bot: SELL {symbol} (manual)")
     out({"ok": True, "action": "sell", "symbol": symbol,
          "order_id": order.id, "status": str(order.status)})
 
@@ -134,6 +137,7 @@ def cmd_check_stops(c, _):
             reason = "stop-loss" if p["pl_pct"] <= STOP_LOSS_PCT else "take-profit"
             c.close_position(p["symbol"])
             sold.append({"symbol": p["symbol"], "pl_pct": p["pl_pct"], "reason": reason})
+            notify.send(f"🏛️ Copy bot: SOLD {p['symbol']} ({reason}) at {p['pl_pct']*100:+.1f}%")
     out({"ok": True, "sold": sold})
 
 

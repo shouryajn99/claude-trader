@@ -27,6 +27,7 @@ jobs:
       DT_ALPACA_API_KEY: ${{ secrets.DT_ALPACA_KEY }}
       DT_ALPACA_SECRET_KEY: ${{ secrets.DT_ALPACA_SECRET }}
       ALPACA_PAPER: ${{ secrets.ALPACA_PAPER }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -45,3 +46,9 @@ jobs:
             git commit -m "Day-trade log update"
             git pull --rebase -q && git push
           fi
+      - name: Alert on failure
+        if: failure()
+        run: |
+          [ -z "$DISCORD_WEBHOOK_URL" ] && exit 0
+          curl -s -H "Content-Type: application/json" -X POST "$DISCORD_WEBHOOK_URL" \
+            -d "{\"content\": \"⚠️ $GITHUB_WORKFLOW failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}"
