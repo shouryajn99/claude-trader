@@ -25,7 +25,8 @@ jobs:
       - name: Day-trading account
         run: python daytrade.py status
       - name: Discord test
-        run: python -c "import notify; notify.send('✅ claude-trader: test connection OK, both accounts reachable')"
+        run: |
+          python -c "import notify; notify.send('✅ claude-trader test connection OK, both accounts reachable')"
       - name: Alert on failure
         if: failure()
         run: |
