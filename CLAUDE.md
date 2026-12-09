@@ -1,8 +1,11 @@
 # Claude trading agent — instructions for every run
 
 > **Two experiments, two separate $200 Alpaca paper accounts, both started 2026-12-04:**
-> 1. **Copy trading** (this file's rules) — MANUAL. Claude researches weekly in chat and
->    tells the user what to enter in the "Place trade" workflow. Stops run via
+> 1. **Copy trading** (this file's rules) — **AUTONOMOUS.** Claude makes and executes every
+>    buy/sell decision itself (Alpaca connector, or `trade.py` / the "Place trade" workflow)
+>    without asking the user first. The user is a supervisor who wants to be kept updated:
+>    after every run, post a short summary to Discord (start the `notify.yml` workflow with a
+>    `message` input) and append the journal entry. Runs twice a week as a scheduled task. Stops run via
 >    `check-stops.yml`. Alpaca "Claude Trading" PA3ESQ328 (also the Alpaca connector). Secrets: `ALPACA_API_KEY` / `ALPACA_SECRET_KEY`. Log: `memory/journal.md`.
 > 2. **Day trading** — fully automated, rules-only opening-range breakout in `daytrade.py`,
 >    started once a day by `daytrade.yml` and checking every minute, with `daytrade-safety.yml` as a backup close. Alpaca "Day Trading" PA3HY67BK. Secrets: `DT_ALPACA_KEY` / `DT_ALPACA_SECRET`.

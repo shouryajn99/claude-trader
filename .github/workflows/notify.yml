@@ -1,0 +1,22 @@
+name: Notify
+
+# Lets Claude post a summary to Discord (Claude's own workspace can't reach
+# Discord directly, but it can start this workflow).
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: "Text to post"
+        required: true
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      MSG: ${{ inputs.message }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Post
+        run: |
+          python -c "import os, notify; notify.send(os.environ['MSG'])"
