@@ -1,0 +1,19 @@
+name: Copy-run reminder
+
+# Tue and Fri ~14:11 Tokyo (05:11 UTC): ping Discord with a link to the Claude
+# chat, so one tap + "run the bot" starts the copy-trading run.
+on:
+  schedule:
+    - cron: "11 5 * * 2,5"
+  workflow_dispatch:
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    env:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Post reminder
+        run: |
+          python -c "import notify; notify.send('🔔 Copy-trading run is due. Tap to open Claude and send: run the bot\nhttps://claude.ai/code/session_01Tmy4HmTMBZEcbubb9K8V8B')"
