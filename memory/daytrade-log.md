@@ -12,3 +12,7 @@
 ## 2026-12-09 (ET)
 - 10:13 ET BUY AMD $177.10 @ ~433.31 (OR 414.79-429.02, breakout +1.0%, stop 421.9, target 456.13); other candidates: SPY, QQQ
 - 2026-12-09 15:10 ET SELL AMD @ ~430.02 (flat by close); entry 432.27, stop 421.9, target 453.02, P/L -0.52%
+
+## 2026-12-11 (ET)
+- 10:10 ET BUY AMD $176.21 @ ~410.89 (OR 402.82-409.41, breakout +0.361%, stop 406.12, target 420.43); other candidates: none
+- 2026-12-11 11:22 ET SELL AMD @ ~420.84 (target); entry 410.82, stop 406.12, target 420.21, P/L +2.44%
