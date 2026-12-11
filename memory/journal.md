@@ -31,3 +31,16 @@ Paper trading experiment: copy disclosed politician/fund purchases vs holding SP
 - Reasoning: PEP = largest purchase of the week plus a second buyer; SPGI = freshest large-cap filing, meaningful size, single buyer (weaker)
 - SPY since start: -1.98% ($724.57) | Portfolio since start: -1.70%
 - Day-trade account (log: memory/daytrade-log.md): 2 trades (AMD -0.59%, AMZN -1.21%), ≈ -1.6%
+
+## 2026-12-11 15:48 (JST)
+- Account: equity $194.27, cash $118.32 (PEP $38.25 -1.9%, SPGI $37.70 -3.3%)
+- Stops triggered: NVDA sold by check-stops on Dec 10 at $127.20 (entry $140.10, -9.2%; stop checked twice daily so it slipped past -8%)
+- New disclosures found:
+  - MRVL — Rep. Maria Elvira Salazar bought $1K–15K Nov 11 (filed Dec 8) and Rep. Harriet Hageman bought $1K–15K Nov 17 (filed Dec 3) — two buyers (InsiderFinance, CongressStock)
+  - AVGO — Rep. John McGuire (spouse) bought $1K–15K Nov 12 (filed Dec 8); Rep. David Taylor also bought AVGO Nov 5 — two buyers in a month (InsiderFinance, DefenseWorld)
+  - Also seen, not taken: MU (McGuire spouse, single buyer), META (Salazar, Nov 30, single buyer), AMZN (Salazar, Nov 5, >30 days old), PEP more buying by Wied (already held)
+- Actions: BUY MRVL $38, BUY AVGO $38 (market, day; fill at US open Dec 11). Decided autonomously.
+- Reasoning: both have two separate members buying, the strongest signal available this week; slots now 4/5, cash ~$42 left
+- Market note: SPY fell sharply this week (-3.5% since Dec 4 close); copying old (4-6 week) buys into a falling market is the main risk
+- SPY since start: -4.98% ($702.44) | Portfolio since start: -2.87%
+- Day-trade account: 3 trades (AMD -0.59%, AMZN -1.21%, AMD -0.52%), no trade Dec 10; ≈ -2.1%
