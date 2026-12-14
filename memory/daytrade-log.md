@@ -16,3 +16,7 @@
 ## 2026-12-11 (ET)
 - 10:10 ET BUY AMD $176.21 @ ~410.89 (OR 402.82-409.41, breakout +0.361%, stop 406.12, target 420.43); other candidates: none
 - 2026-12-11 11:22 ET SELL AMD @ ~420.84 (target); entry 410.82, stop 406.12, target 420.21, P/L +2.44%
+
+## 2026-12-14 (ET)
+- 10:25 ET BUY AMD $180.07 @ ~436.2 (OR 415.6-430.92, breakout +1.225%, stop 423.26, target 462.08); other candidates: AMZN
+- 2026-12-14 11:44 ET SELL AMD @ ~423.00 (stop); entry 436.90, stop 423.26, target 464.17, P/L -3.18%
