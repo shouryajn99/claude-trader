@@ -43,7 +43,7 @@ ENTRY_START = time(9, 50)
 ENTRY_END = time(11, 30)
 FLAT_BY = time(15, 10)       # keeps the whole day inside GitHub's 6-hour job limit
 CHECK_EVERY_S = 60
-MAX_WAIT_FOR_OPEN_MIN = 45   # a run started earlier than this before the open just exits
+MAX_WAIT_FOR_OPEN_MIN = 60   # a run started earlier than this before the open just exits
 LOOP_HARD_STOP_MIN = 350     # never run longer than this (job limit is 360)
 POSITION_PCT = 0.90          # use 90% of equity on the one trade
 TARGET_R = 2.0               # target = entry + 2 x risk

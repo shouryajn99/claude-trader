@@ -3,13 +3,13 @@ name: Day trade (ORB bot)
 # One run per trading day. It starts a few minutes before the US open,
 # waits for 9:30 ET, then checks prices every minute inside this single job
 # (no reliance on GitHub's busy scheduler for timing).
-# Start times are 13:25/13:40/14:25/14:40 UTC so one lands just before the
+# Start times are 13:05/13:25/13:45/14:05/14:25/14:45 UTC so one lands just before the
 # open in both US winter (open 14:30 UTC) and summer (13:30 UTC). Runs that
-# start more than 45 min early exit at once; a run that arrives while another
+# start more than 60 min early exit at once; a run that arrives while another
 # is going waits in the queue and then finds the day already done.
 on:
   schedule:
-    - cron: "25,40 13,14 * * 1-5"
+    - cron: "5,25,45 13,14 * * 1-5"   # GitHub often starts these 40-60 min late
   workflow_dispatch:
 
 concurrency:

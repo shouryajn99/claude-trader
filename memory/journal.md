@@ -44,3 +44,14 @@ Paper trading experiment: copy disclosed politician/fund purchases vs holding SP
 - Market note: SPY fell sharply this week (-3.5% since Dec 4 close); copying old (4-6 week) buys into a falling market is the main risk
 - SPY since start: -4.98% ($702.44) | Portfolio since start: -2.87%
 - Day-trade account: 3 trades (AMD -0.59%, AMZN -1.21%, AMD -0.52%), no trade Dec 10; ≈ -2.1%
+
+## 2026-12-15 15:50 (JST)
+- Account: equity $198.35, cash $42.31 — AVGO +6.7%, MRVL +3.8%, PEP +1.7%, SPGI -6.5% (closest to its -8% stop)
+- Stops triggered: none since last run
+- New disclosures found (Dec 5–14): mostly Rep. Salazar's batch (already copied MRVL), JPM by Rep. David Taylor (traded Dec 9, filed Dec 10), executive-branch ORLY buy; no ticker with more than one new buyer
+- Actions: none. Decided autonomously.
+- Reasoning: only ~$42 cash = room for one final position (5/5 slots); no multi-buyer signal this week, and Taylor flips positions often (same reason LRCX was skipped). Keeping the last slot for a stronger signal.
+- SPY since start: -5.32% ($699.88) | Portfolio since start: -0.83% → copy account 4.5 pts ahead of SPY
+- Day-trade account: 5 trades, 1 win / 4 losses (AMD -0.59%, AMZN -1.21%, AMD -0.52%, AMD +2.44% target, AMD -3.18% stop) ≈ $194.42 (-2.8%)
+- Fixes: day-bot GitHub runs were starting 40–60 min late (10:06–10:25 ET); added earlier start times and allowed up to 60 min waiting for the open. Simulated: an early start still closes the trade at the time limit.
+- To do: real Alpaca stop orders for the copy account (fractional stop orders exist but only as day orders, so they'd need re-placing each morning and cancelling before manual sells) — design next run.
