@@ -20,3 +20,7 @@
 ## 2026-12-14 (ET)
 - 10:25 ET BUY AMD $180.07 @ ~436.2 (OR 415.6-430.92, breakout +1.225%, stop 423.26, target 462.08); other candidates: AMZN
 - 2026-12-14 11:44 ET SELL AMD @ ~423.00 (stop); entry 436.90, stop 423.26, target 464.17, P/L -3.18%
+
+## 2026-12-16 (ET)
+- 10:10 ET BUY AAPL $174.87 @ ~326.69 (OR 323.25-326.64, breakout +0.015%, stop 324.94, target 330.19); other candidates: none
+- 2026-12-16 10:33 ET SELL AAPL @ ~324.88 (stop); entry 326.98, stop 324.94, target 331.05, P/L -0.64%
