@@ -28,3 +28,7 @@
 ## 2026-12-17 (ET)
 - 09:50 ET BUY META $173.84 @ ~708.98 (OR 687.97-702.14, breakout +0.974%, stop 695.06, target 736.82); other candidates: SPY, QQQ, NVDA, AMZN, GOOGL, TSLA, AMD
 - 2026-12-17 14:47 ET SELL META @ ~705.38 (time limit); entry 709.36, P/L -0.56%
+
+## 2026-12-18 (ET)
+- 09:50 ET BUY TSLA $172.92 @ ~391.27 (OR 374.79-387.03, breakout +1.096%, stop 380.91, target 411.99); other candidates: SPY, QQQ, MSFT
+- 2026-12-18 14:42 ET SELL TSLA @ ~388.77 (time limit); entry 390.90, P/L -0.54%
