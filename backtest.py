@@ -178,6 +178,15 @@ def main():
     for name, desc, s in rows:
         lines.append(f"| {name} | {desc} | {s['trades']} | {s['win']*100:.0f}% | {s['avg']*100:+.2f}% | "
                      f"{s['total']*100:+.1f}% | {s['mdd']*100:.1f}% |")
+    half = trade_days[len(trade_days) // 2]
+    lines += ["", f"## Robustness: first half (to {half}) vs second half", "",
+              "A rule that only works in one half was probably luck.", "",
+              "| Variant | 1st half total | 1st half win | 2nd half total | 2nd half win |", "|---|---|---|---|---|"]
+    for name in VARIANTS:
+        a = summarise([t for t in detail[name] if t["day"] < half], 0)
+        b = summarise([t for t in detail[name] if t["day"] >= half], 0)
+        lines.append(f"| {name} | {a['total']*100:+.1f}% ({a['trades']}) | {a['win']*100:.0f}% | "
+                     f"{b['total']*100:+.1f}% ({b['trades']}) | {b['win']*100:.0f}% |")
     lines += ["", "## Exit reasons (baseline)", ""]
     reasons = defaultdict(int)
     for t in detail["A baseline (live rule)"]:
