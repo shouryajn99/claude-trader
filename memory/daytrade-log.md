@@ -36,3 +36,7 @@
 ## 2026-12-21 (ET)
 - 10:05 ET BUY META $172.05 @ ~733.4 (OR 722.96-733.38, breakout +0.003%, stop 728.17, target 743.86); other candidates: none
 - 2026-12-21 10:59 ET SELL META @ ~728.05 (stop); entry 732.96, stop 728.17, target 742.55, P/L -0.67%
+
+## 2026-12-22 (ET)
+- 10:20 ET BUY TSLA $171.00 @ ~390.99 (OR 382.81-389.49, breakout +0.385%, stop 386.15, target 400.67); other candidates: none
+- 2026-12-22 14:49 ET SELL TSLA @ ~392.15 (time limit); entry 390.94, P/L +0.31%
