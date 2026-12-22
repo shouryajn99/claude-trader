@@ -50,6 +50,11 @@ TARGET_R = 2.0               # target = entry + 2 x risk
 MIN_RISK_PCT = 0.002         # stop must be at least 0.2% below entry
 MAX_RISK_PCT = 0.03          # ...and at most 3%
 MAX_DAY_TRADES = 3           # stay under the pattern-day-trader count (rolling 5 days)
+# Filters adopted 2026-12-22 after backtest.py ("F"): better than the plain rule
+# in both halves of the past year (+16.3%/-4.1% vs +0.8%/-25.1%), not proven profitable.
+MIN_BREAKOUT_PCT = 0.2       # skip tiny breakouts
+MAX_BREAKOUT_PCT = 1.0       # skip late, chased breakouts
+REGIME_FILTER = True         # trade only if SPY closed above its 20-day average yesterday
 LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "memory", "daytrade-log.md")
 
 
@@ -92,6 +97,9 @@ def plan_for(bars, day_open, now):
     risk = entry - stop
     if not (MIN_RISK_PCT * entry <= risk <= MAX_RISK_PCT * entry):
         return None
+    breakout = (entry / or_high - 1) * 100
+    if breakout < MIN_BREAKOUT_PCT or breakout > MAX_BREAKOUT_PCT:
+        return None
     return {"entry_est": round(entry, 2), "or_high": round(or_high, 2), "or_low": round(or_low, 2),
             "stop": stop, "target": round(entry + TARGET_R * risk, 2),
             "breakout_pct": round((entry / or_high - 1) * 100, 3), "bar_time": bar["t"]}
@@ -107,6 +115,12 @@ def pick(bars_by_sym, day_open, now):
         return None, plans
     best = max(plans, key=lambda s: plans[s]["breakout_pct"])
     return best, plans
+
+
+def regime_ok(spy_daily, today):
+    """spy_daily: [(date, close)]. True if the last close before today is above its 20-day average."""
+    past = [c for d, c in spy_daily if d < today][-20:]
+    return len(past) == 20 and past[-1] > sum(past) / 20
 
 
 def exit_reason(price, stop, target, now_ny):
@@ -142,6 +156,27 @@ def fetch_bars(data, symbols, day_open, now):
     raw = data.get_stock_bars(req).data
     return {s: [{"t": b.timestamp.astimezone(NY), "o": b.open, "h": b.high, "l": b.low,
                  "c": b.close, "v": b.volume} for b in raw.get(s, [])] for s in symbols}
+
+
+_REGIME = {}
+
+
+def regime_today(data, now_ny):
+    """Cached once per day. Fails open (True) only if the data can't be fetched."""
+    day = now_ny.date()
+    if day not in _REGIME:
+        try:
+            from alpaca.data.enums import DataFeed
+            from alpaca.data.requests import StockBarsRequest
+            from alpaca.data.timeframe import TimeFrame
+            bars = data.get_stock_bars(StockBarsRequest(
+                symbol_or_symbols="SPY", timeframe=TimeFrame.Day, feed=DataFeed.IEX,
+                start=now_ny - timedelta(days=45), end=today_open(now_ny))).data["SPY"]
+            _REGIME[day] = regime_ok([(b.timestamp.astimezone(NY).date(), b.close) for b in bars], day)
+        except Exception as e:
+            print(f"regime check failed ({e}); not filtering today", flush=True)
+            _REGIME[day] = True
+    return _REGIME[day]
 
 
 def traded_today(tc, day_open):
@@ -212,6 +247,8 @@ def enter(tc, data, now, day_open):
         return {"ok": True, "action": "none", "why": "outside entry window"}
     if traded_today(tc, day_open):
         return {"ok": True, "action": "none", "why": "already traded today"}
+    if REGIME_FILTER and not regime_today(data, now):
+        return {"ok": True, "action": "none", "why": "SPY below its 20-day average, sitting out today"}
     acct = tc.get_account()
     if int(acct.daytrade_count or 0) >= MAX_DAY_TRADES:
         return {"ok": True, "action": "none", "why": f"{acct.daytrade_count} day trades in last 5 days"}
@@ -289,6 +326,10 @@ def cmd_loop(tc, data, _):
                 elif res["why"] == "already traded today" and bought:
                     note = "waiting for the buy to show as a position"
                     res = None
+                elif res["why"].startswith("SPY below"):
+                    out(res)
+                    notify.send(f"📈 Day bot: SPY below its 20-day average, sitting out {now:%Y-%m-%d}.")
+                    break
                 elif res["why"] == "already traded today":
                     out(res)
                     break

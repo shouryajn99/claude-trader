@@ -55,3 +55,18 @@ Paper trading experiment: copy disclosed politician/fund purchases vs holding SP
 - Day-trade account: 5 trades, 1 win / 4 losses (AMD -0.59%, AMZN -1.21%, AMD -0.52%, AMD +2.44% target, AMD -3.18% stop) ≈ $194.42 (-2.8%)
 - Fixes: day-bot GitHub runs were starting 40–60 min late (10:06–10:25 ET); added earlier start times and allowed up to 60 min waiting for the open. Simulated: an early start still closes the trade at the time limit.
 - To do: real Alpaca stop orders for the copy account (fractional stop orders exist but only as day orders, so they'd need re-placing each morning and cancelling before manual sells) — design next run.
+
+## 2026-12-22 14:55 (JST)
+- Account: equity $205.86, cash $166.62 — PEP +0.6% (only holding before today's buy)
+- Stops/targets since last run: MRVL take-profit Dec 17 at $170.08 (+17.3%); AVGO take-profit Dec 17 at $385.06 (+16.5%); SPGI stop filled at Dec 16 open $435.41 (-8.9%, stop fired after the close so it sold next morning)
+- New disclosures found (Dec 12–22):
+  - MSFT — Rep. Josh Gottheimer bought $50K–100K (joint) Nov 11, filed Dec 16; MSFT is the most-bought stock by Congress over the last 30 days (Kadoa) and is ~13% below his price (Unusual Whales, Trendlyne)
+  - PANW — Rep. Jonathan Jackson bought $50K–100K + $15K–50K Nov 17, filed Dec 14; skipped: already +57.6% since his trade, the move has happened
+  - AVGO, AMD etc. — Rep. Dan Newhouse (spouse) bought a long alphabetical list on Dec 11 (looks like a managed-account rebalance); skipped as low signal
+  - WFC — Sen. McConnell $15K–50K, filed Dec 15; skipped (single buyer, listed under managed accounts)
+  - Rep. Cisneros 38 buys / 34 sells — churn, skipped
+- Actions: BUY MSFT $41 (market, day; fills at US open Dec 22). Decided autonomously.
+- Reasoning: largest-size fresh buy, broad Congressional buying of MSFT, and we pay less than the member did
+- SPY since start: -0.99% ($731.93) | Portfolio since start: +2.93% → 3.9 pts ahead of SPY
+- Day-trade account: 9 live trades, 1 win / 8 losses ≈ $190.25 (-4.9%)
+- Day-bot change (backtest-driven): 250-day backtest (memory/backtest.md) showed the live rule at -24.6% vs SPY +6.2%. Variant F (breakout 0.2%-1.0% + trade only when SPY is above its 20-day average) was +11.6% overall and better than the live rule in both halves (+16.3% / -4.1% vs +0.8% / -25.1%), but still lost in the second half. Switched the live bot to F as a loss-reduction, not a proven edge. Review after ~20 live trades under F.
