@@ -1,6 +1,6 @@
 # ORB backtest — 2025-12-22 to 2026-12-18 (250 trading days)
 
-Generated 2026-12-22 00:56 ET by backtest.py. 5-min IEX bars, 0.02% cost per side, 90% of equity per trade, one trade a day. SPY buy-and-hold over the same days: +6.2%.
+Generated 2026-12-22 00:57 ET by backtest.py. 5-min IEX bars, 0.02% cost per side, 90% of equity per trade, one trade a day. SPY buy-and-hold over the same days: +6.2%.
 
 | Variant | Rule | Trades | Win rate | Avg / trade | Total | Max drawdown |
 |---|---|---|---|---|---|---|
@@ -10,6 +10,19 @@ Generated 2026-12-22 00:56 ET by backtest.py. 5-min IEX bars, 0.02% cost per sid
 | D min 0.2% + max 1% | B and C together | 229 | 45% | -0.06% | -12.1% | -27.3% |
 | E regime only | trade only if SPY closed above its 20-day average yesterday | 128 | 36% | -0.08% | -9.5% | -12.4% |
 | F D + regime | B, C and the regime filter | 120 | 48% | +0.11% | +11.6% | -6.4% |
+
+## Robustness: first half (to 2026-06-24) vs second half
+
+A rule that only works in one half was probably luck.
+
+| Variant | 1st half total | 1st half win | 2nd half total | 2nd half win |
+|---|---|---|---|---|
+| A baseline (live rule) | +0.8% (121) | 41% | -25.1% (118) | 36% |
+| B min breakout 0.2% | +10.4% (112) | 47% | -15.1% (117) | 44% |
+| C max breakout 1% | +3.1% (121) | 42% | -27.7% (118) | 36% |
+| D min 0.2% + max 1% | +12.0% (112) | 48% | -21.6% (117) | 42% |
+| E regime only | +1.6% (75) | 37% | -11.0% (53) | 34% |
+| F D + regime | +16.3% (67) | 51% | -4.1% (53) | 45% |
 
 ## Exit reasons (baseline)
 
