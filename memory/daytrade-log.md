@@ -40,4 +40,4 @@
 ## 2026-12-22 (ET)
 - 10:20 ET BUY TSLA $171.00 @ ~390.99 (OR 382.81-389.49, breakout +0.385%, stop 386.15, target 400.67); other candidates: none
 - 2026-12-22 14:49 ET SELL TSLA @ ~392.15 (time limit); entry 390.94, P/L +0.31%
-- 2026-12-23 no trade: the bot started after the entry window
+- 2026-12-23 no trade: no qualifying breakout
