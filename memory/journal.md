@@ -70,3 +70,12 @@ Paper trading experiment: copy disclosed politician/fund purchases vs holding SP
 - SPY since start: -0.99% ($731.93) | Portfolio since start: +2.93% → 3.9 pts ahead of SPY
 - Day-trade account: 9 live trades, 1 win / 8 losses ≈ $190.25 (-4.9%)
 - Day-bot change (backtest-driven): 250-day backtest (memory/backtest.md) showed the live rule at -24.6% vs SPY +6.2%. Variant F (breakout 0.2%-1.0% + trade only when SPY is above its 20-day average) was +11.6% overall and better than the live rule in both halves (+16.3% / -4.1% vs +0.8% / -25.1%), but still lost in the second half. Switched the live bot to F as a loss-reduction, not a proven edge. Review after ~20 live trades under F.
+
+## 2026-12-24 01:51 (JST)
+- Account: equity $206.11, cash $125.62 — MSFT -0.5% (filled Dec 22 at $459.81), PEP +1.8%
+- Stops triggered: none
+- New disclosures found (since Dec 22 run): Sen. John Boozman filed Dec 22 — all sales (ECL, MA, ABBV, COST, AAPL, IVV); Treasury bill purchases by others. No stock purchases.
+- Actions: none. Decided autonomously.
+- Reasoning: no new qualifying purchase in the one day since the last run; holiday week, filings are thin
+- SPY since start: -1.29% ($729.66) | Portfolio since start: +3.06% → 4.4 pts ahead of SPY
+- Day-trade account: Dec 22 TSLA +0.31% (first trade under the new F filters, closed at time limit); Dec 23 no qualifying breakout. 10 live trades, 2 wins ≈ $190.78 (-4.6%)
