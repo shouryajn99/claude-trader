@@ -1,10 +1,12 @@
 name: Day trade safety net
 
 # Backup only: if the main day-trade run died while holding something,
-# this closes it after 15:10 ET. Does nothing otherwise.
+# this closes it after the day's time limit (15:10 ET, or 12:40 ET when the
+# market shuts at 13:00). Does nothing otherwise.
 on:
   schedule:
     - cron: "20,40 19,20 * * 1-5"   # covers ~15:20-15:40 ET in winter and summer
+    - cron: "45,52 16,17 * * 1-5"   # covers ~12:45-12:52 ET for early-close days
   workflow_dispatch:
 
 concurrency:
@@ -24,6 +26,8 @@ jobs:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}   # newest log, not the one from when this was queued
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"

@@ -1,13 +1,17 @@
 name: Check stops
 
 # Sells any position at -8% or +15% (rules in trade.py).
-# Runs twice each US trading day: ~30 min after open and ~1 h before close.
-# Times are UTC and set for US winter time (EST). Shift by -1 h in March.
+# Every ~30 min through the US session, winter and summer. Runs outside market
+# hours do nothing. GitHub often starts these late, hence many small checks.
 on:
   schedule:
-    - cron: "7 15 * * 1-5"   # 10:07 ET / 00:07 JST
-    - cron: "3 20 * * 1-5"   # 15:03 ET / 05:03 JST
+    - cron: "7,37 13-20 * * 1-5"
+    - cron: "52 14 * * 1-5"   # also runs check-limits, so a breach alerts once a day
   workflow_dispatch:
+
+concurrency:
+  group: check-stops
+  cancel-in-progress: false
 
 jobs:
   stops:
@@ -25,6 +29,8 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python trade.py clock
       - run: python trade.py check-stops
+      - run: python trade.py check-limits
+        if: ${{ !cancelled() && (github.event.schedule == '52 14 * * 1-5' || github.event_name == 'workflow_dispatch') }}
       - name: Alert on failure
         if: failure()
         run: |

@@ -7,6 +7,8 @@ purchases by US politicians and large funds, using Alpaca's paper account.
 - `memory/journal.md` — Claude's log of trades and reasoning
 - `trade.py` — Alpaca helper with the risk limits enforced in code
 
+- `tests/` — offline tests with a fake broker: `python -m unittest discover tests`
+
 ## Setup
 1. `pip install -r requirements.txt`
 2. Set environment variables (never commit them):
@@ -19,8 +21,8 @@ purchases by US politicians and large funds, using Alpaca's paper account.
 
 | | Copy trading | Day trading |
 |---|---|---|
-| Strategy | Copy disclosed Congress/fund buys, hold weeks | Opening-range breakout, flat by 15:10 ET |
-| Runs | Weekly, manual (Place trade workflow) | Once a day, checks every minute (`daytrade.yml`), backup close (`daytrade-safety.yml`) |
+| Strategy | Copy disclosed Congress/fund buys, hold weeks | Opening-range breakout, flat by 15:10 ET (20 min before an early close) |
+| Runs | Tue/Fri, started by the user after a Discord reminder; stops checked about every 30 min | Once a day, checks every minute (`daytrade.yml`), backup close (`daytrade-safety.yml`) |
 | Code | `trade.py` | `daytrade.py` |
 | Secrets | `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` | `DT_ALPACA_KEY`, `DT_ALPACA_SECRET` |
 | Log | `memory/journal.md` | `memory/daytrade-log.md` |

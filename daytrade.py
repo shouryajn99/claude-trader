@@ -3,6 +3,8 @@
 
 Started once each weekday shortly before the US open by GitHub Actions
 (.github/workflows/daytrade.yml) and checks every minute inside that one run.
+GitHub caps a job at 6 hours, so the workflow runs `loop` in two jobs: if the
+first runs out of time it leaves the position alone and the second takes over.
 A backup workflow (daytrade-safety.yml) closes anything still open near the close. Uses its OWN Alpaca paper account
 (DT_ALPACA_API_KEY / DT_ALPACA_SECRET_KEY), separate from the copy-trading one.
 
@@ -10,17 +12,19 @@ The rule, once per day at most:
   1. Opening range (OR) = high/low of the first 15 minutes (9:30-9:45 ET).
   2. Between 9:50 and 11:30 ET, if no trade yet today, look at the watchlist.
      A stock qualifies if its last COMPLETED 5-minute bar closed above the OR high
-     and the stop distance is sensible (0.2%-3% of price).
+     by 0.2%-1.0%, the stop distance is sensible (0.2%-3% of price), and SPY's
+     previous close was above its 20-day average.
   3. Buy the strongest breakout with 90% of equity (fractional, market order).
   4. Stop = OR midpoint. Target = 2x the risk above entry.
-  5. Sell at the stop, the target, or 15:10 ET, whichever comes first.
+  5. Sell at the stop, the target, or 15:10 ET, whichever comes first. On early-close
+     days the time limit is 20 minutes before the close instead (12:40 ET for 13:00).
      Never hold overnight.
 
 Usage:
   python daytrade.py loop      # the daily job: wait for the open, check every minute
   python daytrade.py run       # one single check (entry or manage)
   python daytrade.py flatten   # backup: close everything if past FLAT_BY
-  python daytrade.py status    # account, positions, day-trade count
+  python daytrade.py status    # account and positions
   python daytrade.py scan      # show today's candidates without trading
 """
 import argparse
@@ -41,15 +45,17 @@ OR_MINUTES = 15
 BAR_MINUTES = 5
 ENTRY_START = time(9, 50)
 ENTRY_END = time(11, 30)
-FLAT_BY = time(15, 10)       # keeps the whole day inside GitHub's 6-hour job limit
+FLAT_BY = time(15, 10)       # normal days
+EARLY_CLOSE_BUFFER_MIN = 20  # ...but always at least this long before the close
+FILL_WAIT_S = 30             # how long to wait for a sale to fill before reporting it
 CHECK_EVERY_S = 60
 MAX_WAIT_FOR_OPEN_MIN = 60   # a run started earlier than this before the open just exits
-LOOP_HARD_STOP_MIN = 350     # never run longer than this (job limit is 360)
+LOOP_HARD_STOP_MIN = 340     # hand over to the next job after this (job limit is 360)
 POSITION_PCT = 0.90          # use 90% of equity on the one trade
 TARGET_R = 2.0               # target = entry + 2 x risk
 MIN_RISK_PCT = 0.002         # stop must be at least 0.2% below entry
 MAX_RISK_PCT = 0.03          # ...and at most 3%
-MAX_DAY_TRADES = 3           # stay under the pattern-day-trader count (rolling 5 days)
+# No cap on day trades: FINRA retired the pattern-day-trader rule on 2026-06-04.
 # Filters adopted 2026-12-22 after backtest.py ("F"): better than the plain rule
 # in both halves of the past year (+16.3%/-4.1% vs +0.8%/-25.1%), not proven profitable.
 MIN_BREAKOUT_PCT = 0.2       # skip tiny breakouts
@@ -123,8 +129,13 @@ def regime_ok(spy_daily, today):
     return len(past) == 20 and past[-1] > sum(past) / 20
 
 
-def exit_reason(price, stop, target, now_ny):
-    if now_ny.time() >= FLAT_BY:
+def flat_by(close_ny):
+    """When to be out today: FLAT_BY, or earlier if the market closes early."""
+    return min(FLAT_BY, (close_ny - timedelta(minutes=EARLY_CLOSE_BUFFER_MIN)).time())
+
+
+def exit_reason(price, stop, target, now_ny, flat_time):
+    if now_ny.time() >= flat_time:
         return "flat by close"
     if price <= stop:
         return "stop"
@@ -203,7 +214,6 @@ def today_open(now_ny):
 def cmd_status(tc, data, _):
     a = tc.get_account()
     out({"ok": True, "equity": float(a.equity), "cash": float(a.cash),
-         "daytrade_count_5d": a.daytrade_count,
          "positions": [{"symbol": p.symbol, "qty": float(p.qty), "pl_pct": round(float(p.unrealized_plpc), 4)}
                        for p in tc.get_all_positions()]})
 
@@ -215,7 +225,42 @@ def cmd_scan(tc, data, _):
     out({"ok": True, "now_ny": now, "best": best, "candidates": plans})
 
 
-def manage(tc, data, now, day_open, positions):
+def is_side(order, side):
+    return str(getattr(order.side, "value", order.side)).lower() == side
+
+
+def close_and_log(tc, p, now, reason, detail=""):
+    """Sell one position and log what really happened. Returns True only once filled."""
+    from alpaca.trading.enums import QueryOrderStatus
+    from alpaca.trading.requests import GetOrdersRequest
+    entry = float(p.avg_entry_price)
+    waiting = [o for o in tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, limit=50))
+               if o.symbol == p.symbol and is_side(o, "sell")]
+    order = waiting[0] if waiting else tc.close_position(p.symbol)
+    for _ in range(FILL_WAIT_S // 2):
+        order = tc.get_order_by_id(order.id)
+        if str(getattr(order.status, "value", order.status)) == "filled":
+            price = float(order.filled_avg_price)
+            log(f"- {now:%Y-%m-%d %H:%M} ET SELL {p.symbol} @ {price:.2f} ({reason}); "
+                f"entry {entry:.2f}{detail}, P/L {(price / entry - 1) * 100:+.2f}%")
+            return True
+        _time.sleep(2)
+    if not waiting:   # say it once, not every minute
+        log(f"- {now:%Y-%m-%d %H:%M} ET WARNING {p.symbol} sale ({reason}) sent but NOT filled yet, still held")
+    return False
+
+
+def log_no_trade(now, why):
+    """One line per day, however many queued runs reach the same conclusion."""
+    tag = f"- {now:%Y-%m-%d} no trade:"
+    if os.path.exists(LOG):
+        with open(LOG) as f:
+            if tag in f.read():
+                return
+    log(f"{tag} {why}")
+
+
+def manage(tc, data, now, day_open, positions, flat_time):
     results = []
     for p in positions:
         sym, entry, price = p.symbol, float(p.avg_entry_price), float(p.current_price)
@@ -228,14 +273,11 @@ def manage(tc, data, now, day_open, positions):
         if stop >= entry:
             stop = round(entry * 0.99, 2)
         target = round(entry + TARGET_R * (entry - stop), 2)
-        reason = exit_reason(price, stop, target, now)
+        reason = exit_reason(price, stop, target, now, flat_time)
         if reason:
-            tc.close_position(sym)
-            pl = (price / entry - 1) * 100
-            log(f"- {now:%Y-%m-%d %H:%M} ET SELL {sym} @ ~{price:.2f} ({reason}); "
-                f"entry {entry:.2f}, stop {stop}, target {target}, P/L {pl:+.2f}%")
-            results.append({"ok": True, "action": "sell", "symbol": sym, "reason": reason,
-                            "pl_pct": round(pl, 2)})
+            filled = close_and_log(tc, p, now, reason, f", stop {stop}, target {target}")
+            results.append({"ok": filled, "action": "sell" if filled else "selling",
+                            "symbol": sym, "reason": reason})
         else:
             results.append({"ok": True, "action": "hold", "symbol": sym, "price": price,
                             "stop": stop, "target": target})
@@ -250,8 +292,6 @@ def enter(tc, data, now, day_open):
     if REGIME_FILTER and not regime_today(data, now):
         return {"ok": True, "action": "none", "why": "SPY below its 20-day average, sitting out today"}
     acct = tc.get_account()
-    if int(acct.daytrade_count or 0) >= MAX_DAY_TRADES:
-        return {"ok": True, "action": "none", "why": f"{acct.daytrade_count} day trades in last 5 days"}
     best, plans = pick(fetch_bars(data, WATCHLIST, day_open, now), day_open, now)
     if not best:
         return {"ok": True, "action": "none", "why": "no breakout yet"}
@@ -278,7 +318,8 @@ def cmd_run(tc, data, _):
     now = datetime.now(NY)
     day_open = today_open(now)
     positions = tc.get_all_positions()
-    out(manage(tc, data, now, day_open, positions) if positions else enter(tc, data, now, day_open))
+    flat_time = flat_by(clock.next_close.astimezone(NY))
+    out(manage(tc, data, now, day_open, positions, flat_time) if positions else enter(tc, data, now, day_open))
 
 
 def cmd_loop(tc, data, _):
@@ -292,49 +333,54 @@ def cmd_loop(tc, data, _):
             return
         print(f"waiting {wait/60:.1f} min for the open", flush=True)
         _time.sleep(max(0, wait) + 5)
+        clock = tc.get_clock()   # now it is open, next_close is today's close
+    close = clock.next_close.astimezone(NY)
+    flat_time = flat_by(close)
+    print(f"market closes {close:%H:%M} ET, flat by {flat_time:%H:%M} ET", flush=True)
     hard_stop = started + timedelta(minutes=LOOP_HARD_STOP_MIN)
     last_note = None
     bought = False
     while True:
         now = datetime.now(NY)
-        if now >= hard_stop or now.time() >= time(15, 55):
-            for p in tc.get_all_positions():   # never leave a position behind
-                tc.close_position(p.symbol)
-                log(f"- {now:%Y-%m-%d %H:%M} ET SELL {p.symbol} @ ~{float(p.current_price):.2f} "
-                    f"(time limit); entry {float(p.avg_entry_price):.2f}, "
-                    f"P/L {float(p.unrealized_plpc)*100:+.2f}%")
-            print("loop: time limit reached", flush=True)
+        if now >= close:
+            left = [p.symbol for p in tc.get_all_positions()]
+            if left:
+                log(f"- {now:%Y-%m-%d %H:%M} ET WARNING market closed while still holding {', '.join(left)}")
+                sys.exit(1)
+            break
+        if now >= hard_stop:
+            print("loop: out of time, the next job takes over", flush=True)
             break
         day_open = today_open(now)
         try:
             positions = tc.get_all_positions()
             if positions:
-                res = manage(tc, data, now, day_open, positions)
-                if any(r["action"] == "sell" for r in res):
+                res = manage(tc, data, now, day_open, positions, flat_time)
+                if all(r["action"] == "sell" for r in res):
                     out(res)
                     break          # one trade a day: done
-                note = f"holding {', '.join(r['symbol'] for r in res)}"
-            else:
-                if now.time() > ENTRY_END and not bought:
-                    print("loop: entry window over, no trade today", flush=True)
-                    notify.send(f"📈 Day bot: no breakout today ({now:%Y-%m-%d}), no trade.")
+                note = "; ".join(f"{r['action']} {r['symbol']}" for r in res)
+            elif traded_today(tc, day_open):
+                if not bought:
+                    print("loop: already traded today", flush=True)
                     break
+                note = "waiting for the buy to show as a position"
+                if now.time() > ENTRY_END:   # bought, sold and gone: nothing left to do
+                    break
+            elif now.time() > ENTRY_END:
+                late = started.time() > ENTRY_END
+                log_no_trade(now, "the bot started after the entry window" if late else "no qualifying breakout")
+                break
+            else:
                 res = enter(tc, data, now, day_open)
+                note = res.get("why", res["action"])
                 if res["action"] == "buy":
                     out(res)
                     bought = True
-                elif res["why"] == "already traded today" and bought:
-                    note = "waiting for the buy to show as a position"
-                    res = None
-                elif res["why"].startswith("SPY below"):
+                elif note.startswith("SPY below"):
                     out(res)
-                    notify.send(f"📈 Day bot: SPY below its 20-day average, sitting out {now:%Y-%m-%d}.")
+                    log_no_trade(now, "SPY below its 20-day average")
                     break
-                elif res["why"] == "already traded today":
-                    out(res)
-                    break
-                if res is not None:
-                    note = res.get("why", res["action"])
         except Exception as e:   # one bad minute (API hiccup) must not kill the day
             note = f"error: {type(e).__name__}: {e}"
         if note != last_note or now.minute % 15 == 0:
@@ -346,16 +392,15 @@ def cmd_loop(tc, data, _):
 def cmd_flatten(tc, data, _):
     clock = tc.get_clock()
     now = datetime.now(NY)
-    if not clock.is_open or now.time() < FLAT_BY:
-        out({"ok": True, "action": "none", "why": "market closed or before FLAT_BY"})
+    if not clock.is_open or now.time() < flat_by(clock.next_close.astimezone(NY)):
+        out({"ok": True, "action": "none", "why": "market closed or before the time limit"})
         return
-    sold = []
+    sold, stuck = [], []
     for p in tc.get_all_positions():
-        tc.close_position(p.symbol)
-        log(f"- {now:%Y-%m-%d %H:%M} ET SELL {p.symbol} @ ~{float(p.current_price):.2f} "
-            f"(backup flatten); entry {float(p.avg_entry_price):.2f}, P/L {float(p.unrealized_plpc)*100:+.2f}%")
-        sold.append(p.symbol)
-    out({"ok": True, "action": "flatten", "sold": sold})
+        (sold if close_and_log(tc, p, now, "backup flatten") else stuck).append(p.symbol)
+    out({"ok": not stuck, "action": "flatten", "sold": sold, "not_filled": stuck})
+    if stuck:
+        sys.exit(1)
 
 
 def main():

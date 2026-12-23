@@ -1,8 +1,9 @@
 name: Day trade (ORB bot)
 
 # One run per trading day. It starts a few minutes before the US open,
-# waits for 9:30 ET, then checks prices every minute inside this single job
-# (no reliance on GitHub's busy scheduler for timing).
+# waits for 9:30 ET, then checks prices every minute inside the job
+# (no reliance on GitHub's busy scheduler for timing). A job may only last 6 h,
+# so "finish" takes over if "run" hits its limit while still holding.
 # Start times are 13:05/13:25/13:45/14:05/14:25/14:45 UTC so one lands just before the
 # open in both US winter (open 14:30 UTC) and summer (13:30 UTC). Runs that
 # start more than 60 min early exit at once; a run that arrives while another
@@ -30,6 +31,45 @@ jobs:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}   # newest log, not the one from when this was queued
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python daytrade.py loop
+      - name: Save log if it changed
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain memory/daytrade-log.md)" ]; then
+            git config user.name "daytrade-bot"
+            git config user.email "daytrade-bot@users.noreply.github.com"
+            git add memory/daytrade-log.md
+            git commit -m "Day-trade log update"
+            git pull --rebase -q && git push
+          fi
+      - name: Alert on failure
+        if: failure()
+        run: |
+          [ -z "$DISCORD_WEBHOOK_URL" ] && exit 0
+          curl -s -H "Content-Type: application/json" -X POST "$DISCORD_WEBHOOK_URL" \
+            -d "{\"content\": \"⚠️ $GITHUB_WORKFLOW failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}"
+
+  finish:
+    needs: run
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env:
+      DT_ALPACA_API_KEY: ${{ secrets.DT_ALPACA_KEY }}
+      DT_ALPACA_SECRET_KEY: ${{ secrets.DT_ALPACA_SECRET }}
+      ALPACA_PAPER: ${{ secrets.ALPACA_PAPER }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}   # newest log, not the one from when this was queued
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"

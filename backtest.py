@@ -12,7 +12,8 @@ Simulation (mirrors daytrade.py as closely as 5-minute bars allow):
     below the close. The strongest breakout is bought at the NEXT bar's open.
   - Stop = OR midpoint, target = entry + 2 x risk. Within a bar, if both are
     touched the stop is assumed first (conservative). Gaps through the stop
-    fill at the bar open. Otherwise exit at the close of the 15:05 bar.
+    fill at the bar open. Otherwise exit at the close of the 15:05 bar (on
+    early-close days, 20 minutes before the close).
   - One trade a day, 90% of equity, 0.02% cost per side.
 
 Usage:  python backtest.py [days]      (default 250)
@@ -31,24 +32,25 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "memory", "backte
 
 VARIANTS = {
     # name: (min_breakout_pct, max_breakout_pct, regime_filter, description)
-    "A baseline (live rule)": (0.0, None, False, "any breakout above the OR high"),
+    "A baseline (old live rule)": (0.0, None, False, "any breakout above the OR high"),
     "B min breakout 0.2%": (0.2, None, False, "skip tiny breakouts"),
     "C max breakout 1%": (0.0, 1.0, False, "skip late/chased breakouts"),
     "D min 0.2% + max 1%": (0.2, 1.0, False, "B and C together"),
     "E regime only": (0.0, None, True, "trade only if SPY closed above its 20-day average yesterday"),
-    "F D + regime": (0.2, 1.0, True, "B, C and the regime filter"),
+    "F D + regime (live rule)": (0.2, 1.0, True, "B, C and the regime filter"),
 }
 
 
 # ---------------- pure simulation (tested offline) ----------------
 
-def day_trade(bars_by_sym, day, min_bo, max_bo):
+def day_trade(bars_by_sym, day, min_bo, max_bo, close=time(16, 0)):
     """bars_by_sym: {sym: [bar dicts with t (aware NY), o,h,l,c]} for one day.
     Returns a trade dict or None."""
     open_t = datetime.combine(day, time(9, 30), NY)
     or_end = open_t + timedelta(minutes=15)
     entry_start, entry_end = datetime.combine(day, time(9, 50), NY), datetime.combine(day, time(11, 30), NY)
-    flat_bar = datetime.combine(day, time(15, 5), NY)
+    # last bar held: ends at 15:10 ET, or 20 min before an early close (as in daytrade.py)
+    flat_bar = min(datetime.combine(day, time(15, 5), NY), datetime.combine(day, close, NY) - timedelta(minutes=25))
     ranges = {}
     for s, bars in bars_by_sym.items():
         first = [b for b in bars if open_t <= b["t"] < or_end]
@@ -148,13 +150,17 @@ def fetch(days):
     daily = cl.get_stock_bars(StockBarsRequest(symbol_or_symbols="SPY", start=start, end=end,
                                                timeframe=TimeFrame.Day, feed=DataFeed.IEX)).data["SPY"]
     spy_daily = [(b.timestamp.astimezone(NY).date(), b.close) for b in daily]
+    from alpaca.trading.client import TradingClient
+    from alpaca.trading.requests import GetCalendarRequest
+    cal = TradingClient(key, sec, paper=True).get_calendar(GetCalendarRequest(start=start.date(), end=end.date()))
+    closes = {c.date: c.close.time() for c in cal}
     trade_days = sorted(by_day)[-days:]
-    return by_day, trade_days, spy_daily
+    return by_day, trade_days, spy_daily, closes
 
 
 def main():
     days = int(sys.argv[1]) if len(sys.argv) > 1 else 250
-    by_day, trade_days, spy_daily = fetch(days)
+    by_day, trade_days, spy_daily, closes = fetch(days)
     spy_close = dict(spy_daily)
     spy_ret = spy_close[trade_days[-1]] / spy_close[trade_days[0]] - 1 if trade_days[0] in spy_close and trade_days[-1] in spy_close else float("nan")
     rows, detail = [], {}
@@ -163,7 +169,7 @@ def main():
         for d in trade_days:
             if reg and not regime_ok(spy_daily, d):
                 continue
-            t = day_trade(by_day[d], d, mn, mx)
+            t = day_trade(by_day[d], d, mn, mx, closes.get(d, time(16, 0)))
             if t:
                 trades.append(t)
         s = summarise(trades, len(trade_days))
@@ -189,11 +195,11 @@ def main():
                      f"{b['total']*100:+.1f}% ({b['trades']}) | {b['win']*100:.0f}% |")
     lines += ["", "## Exit reasons (baseline)", ""]
     reasons = defaultdict(int)
-    for t in detail["A baseline (live rule)"]:
+    for t in detail["A baseline (old live rule)"]:
         reasons[t["reason"]] += 1
     lines += [f"- {k}: {v}" for k, v in sorted(reasons.items())]
     lines += ["", "## Last 15 baseline trades", "", "| Day | Stock | Breakout | Exit | Return |", "|---|---|---|---|---|"]
-    for t in detail["A baseline (live rule)"][-15:]:
+    for t in detail["A baseline (old live rule)"][-15:]:
         lines.append(f"| {t['day']} | {t['sym']} | +{t['breakout']:.2f}% | {t['reason']} | {t['ret']*100:+.2f}% |")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, "w").write("\n".join(lines) + "\n")

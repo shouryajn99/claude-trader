@@ -79,3 +79,11 @@ Paper trading experiment: copy disclosed politician/fund purchases vs holding SP
 - Reasoning: no new qualifying purchase in the one day since the last run; holiday week, filings are thin
 - SPY since start: -1.29% ($729.66) | Portfolio since start: +3.06% → 4.4 pts ahead of SPY
 - Day-trade account: Dec 22 TSLA +0.31% (first trade under the new F filters, closed at time limit); Dec 23 no qualifying breakout. 10 live trades, 2 wins ≈ $190.78 (-4.6%)
+
+## 2026-12-24 06:00 (JST) — code fixes, no trades
+Results from here on are not strictly comparable with earlier ones:
+- Stops checked about every 30 min in market hours (was twice a day, often late or after the close), so exits should land nearer -8% / +15%.
+- Day bot now holds to 15:10 ET as backtested (was cut off ~14:45 on Dec 17, 18, 22), and gets out 20 min before early closes. The entry rule is unchanged.
+- Day-trade cap removed: it relied on a broker field that no longer exists, and FINRA retired the rule in June 2026.
+- Buys now count pending orders towards the 20% / 5-stock limits. Orders go through `trade.py` or "Place trade", never the Alpaca connector.
+- Correction to the SPY comparison: SPY went ex-dividend on Dec 18 ($2.34) and opened at $734.21 on Dec 4, so the copy account's lead is about 3 points, not 4.4.
