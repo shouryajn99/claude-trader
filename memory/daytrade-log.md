@@ -41,3 +41,7 @@
 - 10:20 ET BUY TSLA $171.00 @ ~390.99 (OR 382.81-389.49, breakout +0.385%, stop 386.15, target 400.67); other candidates: none
 - 2026-12-22 14:49 ET SELL TSLA @ ~392.15 (time limit); entry 390.94, P/L +0.31%
 - 2026-12-23 no trade: no qualifying breakout
+
+## 2026-12-24 (ET)
+- 09:50 ET BUY NVDA $171.45 @ ~143.19 (OR 139.9-142.35, breakout +0.59%, stop 141.12, target 147.33); other candidates: none
+- 2026-12-24 12:40 ET SELL NVDA @ 141.86 (flat by close); entry 142.95, stop 141.12, target 146.6, P/L -0.76%
