@@ -87,3 +87,10 @@ Results from here on are not strictly comparable with earlier ones:
 - Day-trade cap removed: it relied on a broker field that no longer exists, and FINRA retired the rule in June 2026.
 - Buys now count pending orders towards the 20% / 5-stock limits. Orders go through `trade.py` or "Place trade", never the Alpaca connector.
 - Correction to the SPY comparison: SPY went ex-dividend on Dec 18 ($2.34) and opened at $734.21 on Dec 4, so the copy account's lead is about 3 points, not 4.4.
+
+## 2026-12-25 15:48 (JST)
+- Account: equity $207.59, cash $125.62 — MSFT +1.5%, PEP +3.6%
+- Stops triggered: none
+- New disclosures found: Rep. John James — ANT (Anthropic) purchase $1K–15K on Nov 19 IPO day (Benzinga); filing date unclear, single small buy, newly listed and very volatile — skipped. Nothing else new; Christmas Day, US markets closed.
+- Actions: none. Decided autonomously.
+- SPY since start: +0.12% ($740.08) | Portfolio since start: +3.80% → 3.7 pts ahead of SPY
