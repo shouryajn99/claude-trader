@@ -21,13 +21,14 @@ Usage:  python backtest.py [days]      (default 250)
 import os
 import sys
 from collections import defaultdict
-from datetime import datetime, time, timedelta
+from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
 NY = ZoneInfo("America/New_York")
 WATCHLIST = ["SPY", "QQQ", "AAPL", "MSFT", "NVDA", "AMZN", "META", "GOOGL", "TSLA", "AMD"]
 COST = 0.0002
 POSITION_PCT = 0.90
+TUNED_FROM = date(2025, 12, 22)   # first day of the data the live filters were chosen on
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "memory", "backtest.md")
 
 VARIANTS = {
@@ -193,6 +194,17 @@ def main():
         b = summarise([t for t in detail[name] if t["day"] >= half], 0)
         lines.append(f"| {name} | {a['total']*100:+.1f}% ({a['trades']}) | {a['win']*100:.0f}% | "
                      f"{b['total']*100:+.1f}% ({b['trades']}) | {b['win']*100:.0f}% |")
+    years = sorted({d.year for d in trade_days})
+    lines += ["", "## Year by year", "",
+              f"F was chosen on {TUNED_FROM} onward, so only the days before that are a fair test of it.", "",
+              "| Variant | " + " | ".join(str(y) for y in years) + f" | Before {TUNED_FROM} (unseen) |",
+              "|---" * (len(years) + 2) + "|"]
+    for name in VARIANTS:
+        cells = []
+        for sel in [lambda t, y=y: t["day"].year == y for y in years] + [lambda t: t["day"] < TUNED_FROM]:
+            r = summarise([t for t in detail[name] if sel(t)], 0)
+            cells.append(f"{r['total']*100:+.1f}% ({r['trades']}, {r['win']*100:.0f}% won)" if r["trades"] else "-")
+        lines.append(f"| {name} | " + " | ".join(cells) + " |")
     lines += ["", "## Exit reasons (baseline)", ""]
     reasons = defaultdict(int)
     for t in detail["A baseline (old live rule)"]:
