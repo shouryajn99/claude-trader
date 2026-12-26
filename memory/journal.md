@@ -94,3 +94,11 @@ Results from here on are not strictly comparable with earlier ones:
 - New disclosures found: Rep. John James — ANT (Anthropic) purchase $1K–15K on Nov 19 IPO day (Benzinga); filing date unclear, single small buy, newly listed and very volatile — skipped. Nothing else new; Christmas Day, US markets closed.
 - Actions: none. Decided autonomously.
 - SPY since start: +0.12% ($740.08) | Portfolio since start: +3.80% → 3.7 pts ahead of SPY
+
+## 2026-12-26 20:40 (JST)
+- Account: equity $207.59, cash $125.62 — MSFT +1.5%, PEP +3.6% (markets closed since Dec 24)
+- Stops triggered: none
+- New disclosures found: Sen. Boozman (filed Dec 22, 47 days late) small buys COF, GNRC, MSI alongside many sales; Rep. McBath (filed Dec 22) small buys, mostly years-old late filings (ROK 2023, HOOD 2025), ROIV Nov 12. Skipped: single small buyers, late, mixed with selling.
+- Context: over 30 days, the stock most bought by Congress is MSFT (5 members, already held); AMZN, AVGO and KLAC had 3 members each, but none of those buys were disclosed in the last 7 days
+- Actions: none. Decided autonomously.
+- SPY since start: +0.12% ($740.08, Dec 24 close) | Portfolio since start: +3.80%
