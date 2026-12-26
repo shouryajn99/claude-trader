@@ -102,3 +102,9 @@ Results from here on are not strictly comparable with earlier ones:
 - Context: over 30 days, the stock most bought by Congress is MSFT (5 members, already held); AMZN, AVGO and KLAC had 3 members each, but none of those buys were disclosed in the last 7 days
 - Actions: none. Decided autonomously.
 - SPY since start: +0.12% ($740.08, Dec 24 close) | Portfolio since start: +3.80%
+
+## 2026-12-26 21:00 (JST) — process update (user asked for it; no trades)
+- Picks so far, same exits for all: taken (6) averaged +2.8% over SPY, skipped (8) +1.4%. Nearly all of the taken group's lead is MRVL and AVGO, two chip stocks bought the same day. Far too few to show the picking works.
+- Account: closed and open trades made about +$7.70; the same dollars in SPY over the same days would have made about +$0.23. Only ~42% of the account was invested on average, so part of the early "lead" over SPY was just holding cash while it fell.
+- Correction on the day bot: on Dec 22 filter set F was adopted as "better in both halves, probably not luck". Both halves were part of the year F was chosen on. On the four earlier, unseen years F lost 11.5% (572 trades). Over five years: F -2.0%, old rule -21.3%, SPY +55.8%.
+- New: disclosures.py (official House filings, fixed score), picks.csv (taken and skipped), scorecard.py (weekly), max 2 holdings per industry, "already ran 15%" limit. Hard limits and the -8%/+15% exits unchanged.

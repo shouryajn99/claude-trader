@@ -2,8 +2,8 @@
 
 > **Two experiments, two separate $200 Alpaca paper accounts, both started 2026-12-04:**
 > 1. **Copy trading** (this file's rules) — **AUTONOMOUS.** Claude makes and executes every
->    buy/sell decision itself, without asking the user first. **Orders go only through `trade.py`
->    or the "Place trade" workflow. The Alpaca connector is for reading only:** its orders skip
+>    buy/sell decision itself, without asking the user first. **Orders go only through the
+>    "Place trade" workflow (`trade.py`). The Alpaca connector is for reading only:** its orders skip
 >    the limits in `trade.py`, and `check-limits` reports them to Discord. The user is a supervisor who wants to be kept updated:
 >    after every run, post a short summary to Discord (start the `notify.yml` workflow with a
 >    `message` input) and append the journal entry. The user starts a run
@@ -20,22 +20,37 @@ publicly disclosed trades by US politicians and large funds beats simply
 holding an index fund (SPY).
 
 ## Each run, in this order
-1. Read `memory/journal.md` to see past trades and reasoning.
-2. Run `python trade.py clock`, `python trade.py account` and `python trade.py positions`.
-3. Run `python trade.py check-stops` (sells anything at -8% or +15%; does nothing while the market is closed).
-4. Research new disclosures (see Strategy). Only act on ones not already in the journal.
-5. Place at most 2 new buys per run with `python trade.py buy SYMBOL DOLLARS`.
-6. Append a dated entry to `memory/journal.md` (format below), then commit and push.
+Claude's workspace can't reach Alpaca or Discord. It reads the account with the Alpaca
+connector and does everything else by starting GitHub workflows.
+1. `git pull`. Read `memory/journal.md` and `memory/daytrade-log.md`.
+2. Read the account, positions, open orders and SPY price with the connector.
+3. Start `disclosures.yml`, wait for it, pull, and read `memory/disclosures.md`.
+   If it failed, say so in the journal and fall back to web search.
+4. Search the web for **Senate** filings and any filing listed as unreadable. Score them
+   with the same rule (top of `disclosures.py`).
+5. Choose at most 2 buys, following Strategy. Buy by starting `place-trade.yml`
+   (`action=buy`, `symbol`, `dollars`), then confirm the order with the connector.
+6. Add a row to `memory/picks.csv` for each buy **and each stock scoring 3+ that was
+   skipped**, with the reason. `entry_date` is the first US session that opens after the
+   decision. Never edit or delete old rows.
+7. Append the journal entry, commit, push, then post a short Discord summary (`notify.yml`).
 
 ## Strategy
-- Sources: recent congressional stock disclosures (e.g. Capitol Trades,
-  Quiver Quantitative) and 13F filings from large funds.
-- Copy only **purchases** of US large-cap stocks (roughly >$10B market cap)
-  disclosed in the last 7 days.
-- Prefer stocks bought by more than one politician or fund.
-- Skip penny stocks, ETFs with leverage, options, crypto and anything you
-  cannot verify from a primary or reputable source.
+- Copy only **purchases** of US large-cap stocks (roughly >$10B market cap) marked
+  BUYABLE: score 3+, filed in the last 7 days, not up more than 15% since the member's trade.
+- Highest score first. Ties: more buyers, then the newer trade.
+- At most 2 holdings in the same industry (MRVL, AVGO and NVDA were all chips).
+- Skip leveraged ETFs, options, crypto and anything not verified in a filing or
+  reputable source. Skipping a BUYABLE stock for any other reason needs a written reason.
 - If nothing qualifies, do nothing. Doing nothing is a valid run.
+
+## Judging results honestly
+- `memory/scorecard.md` (Saturdays) compares taken and skipped picks with SPY. Draw no
+  conclusion before 30 closed picks in each group.
+- The account is often mostly cash, so "ahead of SPY" can just mean SPY fell. Report how
+  much was invested whenever comparing with SPY.
+- Change a rule only when the user asks for a process update, with the evidence in the
+  journal. Test it on data that was **not** used to choose it.
 
 ## Hard rules (also enforced in trade.py — never work around them)
 - Paper account only. Never change `ALPACA_PAPER`.
@@ -51,5 +66,5 @@ holding an index fund (SPY).
 - New disclosures found: SYMBOL — who bought, date, source
 - Actions: bought/sold ... (or "none")
 - Reasoning: one or two lines
-- SPY since start: +/-x% | Portfolio since start: +/-y%
+- SPY since start: +/-x% | Portfolio since start: +/-y% | Invested now: z%
 ```

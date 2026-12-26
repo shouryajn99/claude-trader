@@ -56,8 +56,9 @@ TARGET_R = 2.0               # target = entry + 2 x risk
 MIN_RISK_PCT = 0.002         # stop must be at least 0.2% below entry
 MAX_RISK_PCT = 0.03          # ...and at most 3%
 # No cap on day trades: FINRA retired the pattern-day-trader rule on 2026-06-04.
-# Filters adopted 2026-12-22 after backtest.py ("F"): better than the plain rule
-# in both halves of the past year (+16.3%/-4.1% vs +0.8%/-25.1%), not proven profitable.
+# Filters adopted 2026-12-22 because they did best over the past year (+11.6%). That was
+# overfitting: on the four earlier years they lost 11.5% over 572 trades (memory/backtest.md).
+# No version of this rule has shown an edge.
 MIN_BREAKOUT_PCT = 0.2       # skip tiny breakouts
 MAX_BREAKOUT_PCT = 1.0       # skip late, chased breakouts
 REGIME_FILTER = True         # trade only if SPY closed above its 20-day average yesterday
