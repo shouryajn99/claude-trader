@@ -9,17 +9,21 @@ NOT covered: the Senate (its site needs a person to accept terms) and scanned pa
 filings. Both are checked by web search during a run.
 
 Score (set 2026-12-26, a judgement, not a proven edge; frozen so it can be tested):
+Trades disclosed more than 60 days after they were made are ignored (some members file
+years of old trades at once). Purchases from bulk filings (more than 15 stock buys in one
+report, usually a managed account) don't count as a buyer for the +2 or as a fresh filing.
   +2  two or more members bought it in filings from the last 30 days
   +1  largest purchase is $15,001 or more
   +1  newest purchase was traded 30 days ago or less
   -2  as many members sold it as bought it
-  -1  every purchase came from a bulk filing (more than 15 stock buys at once)
+  -1  every purchase came from a bulk filing
 Buyable = score 3+, a purchase filed in the last 7 days, and price not up more than
 15% since the member's trade.
 
 Usage: python disclosures.py [YYYY-MM-DD]
 """
 import os
+import re
 import sys
 import tempfile
 from datetime import date, timedelta
@@ -28,6 +32,7 @@ from vendor import ptr
 
 LOOKBACK, FRESH = 30, 7
 BULK = 15
+MAX_LAG = 60   # days from trade to filing
 BUY_SCORE = 3
 MAX_RUNUP = 0.15
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "memory", "disclosures.md")
@@ -42,7 +47,8 @@ def flatten(reports):
         n_buys = sum(x["type"] == "P" for x in rows)
         for x in rows:
             side = "buy" if x["type"] == "P" else "sell" if x["type"].startswith("S") else None
-            if side:
+            lag = (date.fromisoformat(r["filed"]) - date.fromisoformat(x["date"])).days
+            if side and 0 <= lag <= MAX_LAG:
                 out.append({"member": r["member"], "filed": r["filed"], "ticker": x["ticker"], "side": side,
                             "traded": x["date"], "low": x.get("amount_low") or 0,
                             "amount": x["amount"], "bulk": side == "buy" and n_buys > BULK})
@@ -56,11 +62,12 @@ def score(trades, today):
     for t in sorted({x["ticker"] for x in trades if x["side"] == "buy"}):
         buys = [x for x in trades if x["ticker"] == t and x["side"] == "buy"]
         buyers = sorted({x["member"] for x in buys})
+        real = {x["member"] for x in buys if not x["bulk"]}
         sellers = {x["member"] for x in trades if x["ticker"] == t and x["side"] == "sell"}
         newest = max(x["traded"] for x in buys)
         s, why = 0, []
         for hit, pts, label in [
-                (len(buyers) >= 2, 2, f"{len(buyers)} buyers"),
+                (len(real) >= 2, 2, f"{len(real)} buyers"),
                 (max(x["low"] for x in buys) >= 15001, 1, "$15K+"),
                 ((today - date.fromisoformat(newest)).days <= 30, 1, "traded within 30d"),
                 (len(sellers) >= len(buyers), -2, f"{len(sellers)} sellers"),
@@ -69,7 +76,7 @@ def score(trades, today):
                 s += pts
                 why.append(f"{pts:+d} {label}")
         rows.append({"ticker": t, "score": s, "why": ", ".join(why) or "-", "buyers": buyers,
-                     "fresh": any(x["filed"] >= fresh_from for x in buys), "traded": newest,
+                     "fresh": any(x["filed"] >= fresh_from and not x["bulk"] for x in buys), "traded": newest,
                      "amount": max(buys, key=lambda x: x["low"])["amount"], "runup": None})
     return sorted(rows, key=lambda r: (-r["score"], -len(r["buyers"]), r["ticker"]))
 
@@ -122,7 +129,7 @@ def fetch(today):
                 print(f"{f['doc_id']}: {e}")
                 rep = None
             if rep and rep["rows"]:
-                reports.append({"member": f"{f['first']} {f['last']}", "filed": f["filed"], "rows": rep["rows"]})
+                reports.append({"member": re.sub(r" (Mr|Ms|Mrs|Dr)\b\.?", "", f"{f['first']} {f['last']}"), "filed": f["filed"], "rows": rep["rows"]})
             else:
                 unread.append(f)
     return index, reports, unread
@@ -134,7 +141,7 @@ def render(today, index, trades, rows, unread):
          "House only: check Senate filings separately. Scoring rule: see disclosures.py.", "",
          "| Stock | Score | Verdict | Buyers | Largest | Newest trade | Price since | Why |",
          "|---|---|---|---|---|---|---|---|"]
-    shown = [r for r in rows if r["score"] >= 2][:30]
+    shown = [r for r in rows if r["score"] >= 1][:30]
     for r in shown:
         who = ", ".join(r["buyers"][:4]) + (f" +{len(r['buyers'])-4}" if len(r["buyers"]) > 4 else "")
         ru = "" if r["runup"] is None else f"{r['runup']*100:+.1f}%"

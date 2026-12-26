@@ -40,3 +40,12 @@ def test_outcome_stop_gap_target_open():
     o = S.outcome({"1": (100, 101, 99, 100), "2": (100, 103, 99, 102)}, spy, "1")
     assert o["how"] == "open" and abs(o["excess"] - .01) < 1e-9
     assert S.outcome({"1": (1, 1, 1, 1)}, spy, "3") is None
+
+def test_years_old_trades_and_bulk_buyers_do_not_make_a_signal():
+    bulk = [("B%d" % i, "ST", "P", "2026-12-10", 1001) for i in range(16)]
+    r = by(D.score(D.flatten([
+        rep("Real", "2026-12-05", ("X", "ST", "P", "2026-12-01", 15001), ("B1", "ST", "P", "2026-12-01", 1001)),
+        rep("Dump", "2026-12-22", ("X", "ST", "P", "2023-06-29", 1001), ("OLD", "ST", "P", "2023-06-29", 1001)),
+        rep("Bulk", "2026-12-22", *bulk)]), T))
+    assert "OLD" not in r and r["X"]["buyers"] == ["Real"] and r["X"]["score"] == 2 and not r["X"]["fresh"]
+    assert r["B1"]["score"] == 1 and not r["B1"]["fresh"]
