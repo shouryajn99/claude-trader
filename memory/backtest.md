@@ -1,44 +1,53 @@
-# ORB backtest — 2025-12-22 to 2026-12-18 (250 trading days)
+# ORB backtest — 2021-12-31 to 2026-12-24 (1250 trading days)
 
-Generated 2026-12-22 00:57 ET by backtest.py. 5-min IEX bars, 0.02% cost per side, 90% of equity per trade, one trade a day. SPY buy-and-hold over the same days: +6.2%.
+Generated 2026-12-26 06:44 ET by backtest.py. 5-min IEX bars, 0.02% cost per side, 90% of equity per trade, one trade a day. SPY buy-and-hold over the same days: +55.8%.
 
 | Variant | Rule | Trades | Win rate | Avg / trade | Total | Max drawdown |
 |---|---|---|---|---|---|---|
-| A baseline (live rule) | any breakout above the OR high | 239 | 39% | -0.13% | -24.6% | -30.8% |
-| B min breakout 0.2% | skip tiny breakouts | 229 | 45% | -0.02% | -6.3% | -21.3% |
-| C max breakout 1% | skip late/chased breakouts | 239 | 39% | -0.13% | -25.5% | -33.1% |
-| D min 0.2% + max 1% | B and C together | 229 | 45% | -0.06% | -12.1% | -27.3% |
-| E regime only | trade only if SPY closed above its 20-day average yesterday | 128 | 36% | -0.08% | -9.5% | -12.4% |
-| F D + regime | B, C and the regime filter | 120 | 48% | +0.11% | +11.6% | -6.4% |
+| A baseline (old live rule) | any breakout above the OR high | 1166 | 41% | -0.02% | -21.3% | -39.5% |
+| B min breakout 0.2% | skip tiny breakouts | 1092 | 43% | +0.00% | -3.7% | -27.2% |
+| C max breakout 1% | skip late/chased breakouts | 1166 | 41% | -0.03% | -30.5% | -49.1% |
+| D min 0.2% + max 1% | B and C together | 1091 | 43% | -0.02% | -20.0% | -30.3% |
+| E regime only | trade only if SPY closed above its 20-day average yesterday | 742 | 40% | -0.03% | -19.5% | -31.6% |
+| F D + regime (live rule) | B, C and the regime filter | 694 | 44% | +0.00% | -2.0% | -22.4% |
 
-## Robustness: first half (to 2026-06-24) vs second half
+## Robustness: first half (to 2024-06-28) vs second half
 
 A rule that only works in one half was probably luck.
 
 | Variant | 1st half total | 1st half win | 2nd half total | 2nd half win |
 |---|---|---|---|---|
-| A baseline (live rule) | +0.8% (121) | 41% | -25.1% (118) | 36% |
-| B min breakout 0.2% | +10.4% (112) | 47% | -15.1% (117) | 44% |
-| C max breakout 1% | +3.1% (121) | 42% | -27.7% (118) | 36% |
-| D min 0.2% + max 1% | +12.0% (112) | 48% | -21.6% (117) | 42% |
-| E regime only | +1.6% (75) | 37% | -11.0% (53) | 34% |
-| F D + regime | +16.3% (67) | 51% | -4.1% (53) | 45% |
+| A baseline (old live rule) | +26.7% (579) | 43% | -37.8% (587) | 39% |
+| B min breakout 0.2% | +7.8% (542) | 44% | -10.7% (550) | 43% |
+| C max breakout 1% | +33.0% (579) | 43% | -47.7% (587) | 39% |
+| D min 0.2% + max 1% | +12.3% (541) | 44% | -28.8% (550) | 43% |
+| E regime only | +14.6% (357) | 45% | -29.8% (385) | 37% |
+| F D + regime (live rule) | -0.2% (337) | 44% | -1.8% (357) | 44% |
+
+## Year by year
+
+F was chosen on 2025-12-22 onward, so only the days before that are a fair test of it.
+
+| Variant | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 | Before 2025-12-22 (unseen) |
+|---|---|---|---|---|---|---|---|
+| A baseline (old live rule) | - | -3.0% (225, 40% won) | +14.3% (234, 44% won) | +3.7% (236, 45% won) | -9.7% (235, 37% won) | -24.2% (236, 39% won) | +6.3% (923, 42% won) |
+| B min breakout 0.2% | - | -14.4% (208, 40% won) | +18.0% (221, 46% won) | -5.7% (224, 43% won) | +6.8% (212, 42% won) | -5.3% (227, 45% won) | +3.2% (861, 43% won) |
+| C max breakout 1% | - | -3.2% (225, 40% won) | +18.2% (234, 44% won) | +5.7% (236, 45% won) | -23.2% (235, 37% won) | -25.1% (236, 39% won) | -5.0% (923, 41% won) |
+| D min 0.2% + max 1% | - | -16.0% (208, 40% won) | +24.4% (221, 47% won) | -4.8% (223, 43% won) | -9.4% (212, 41% won) | -11.2% (227, 44% won) | -8.5% (860, 43% won) |
+| E regime only | - | -4.7% (96, 40% won) | +6.9% (161, 44% won) | +6.3% (189, 46% won) | -18.2% (171, 35% won) | -9.1% (125, 36% won) | -9.3% (610, 41% won) |
+| F D + regime (live rule) | - | -17.9% (91, 35% won) | +13.1% (151, 48% won) | -2.0% (182, 43% won) | -4.2% (152, 43% won) | +12.4% (118, 47% won) | -11.5% (572, 43% won) |
 
 ## Exit reasons (baseline)
 
-- close: 94
-- stop: 109
-- stop (gap): 4
-- target: 32
+- close: 367
+- stop: 540
+- stop (gap): 33
+- target: 226
 
 ## Last 15 baseline trades
 
 | Day | Stock | Breakout | Exit | Return |
 |---|---|---|---|---|
-| 2026-11-25 | GOOGL | +0.13% | stop | -0.71% |
-| 2026-11-27 | AMZN | +0.02% | target | +1.07% |
-| 2026-11-30 | AMZN | +0.00% | stop | -0.49% |
-| 2026-12-01 | AMD | +1.63% | close | +3.29% |
 | 2026-12-02 | AMD | +0.58% | stop | -1.62% |
 | 2026-12-03 | TSLA | +0.53% | close | -0.15% |
 | 2026-12-07 | AMD | +0.09% | close | -0.55% |
@@ -50,3 +59,7 @@ A rule that only works in one half was probably luck.
 | 2026-12-16 | AAPL | +0.02% | stop | -0.63% |
 | 2026-12-17 | META | +0.97% | close | -0.68% |
 | 2026-12-18 | TSLA | +1.10% | close | -0.67% |
+| 2026-12-21 | META | +0.00% | stop | -0.69% |
+| 2026-12-22 | NVDA | +0.10% | stop | -0.98% |
+| 2026-12-23 | QQQ | +0.01% | close | +0.39% |
+| 2026-12-24 | NVDA | +0.59% | close | -0.86% |
