@@ -1,4 +1,6 @@
-name: Day trade (ORB bot)
+name: Day trade (ORB bot) (paused)
+
+# PAUSED 2026-12-26: schedule removed, see PAUSED in daytrade.py.
 
 # One run per trading day. It starts a few minutes before the US open,
 # waits for 9:30 ET, then checks prices every minute inside the job
@@ -9,8 +11,6 @@ name: Day trade (ORB bot)
 # start more than 60 min early exit at once; a run that arrives while another
 # is going waits in the queue and then finds the day already done.
 on:
-  schedule:
-    - cron: "5,25,45 13,14 * * 1-5"   # GitHub often starts these 40-60 min late
   workflow_dispatch:
 
 concurrency:

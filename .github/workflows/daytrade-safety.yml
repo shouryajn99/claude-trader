@@ -1,12 +1,11 @@
-name: Day trade safety net
+name: Day trade safety net (paused)
+
+# PAUSED 2026-12-26: schedule removed, see PAUSED in daytrade.py.
 
 # Backup only: if the main day-trade run died while holding something,
 # this closes it after the day's time limit (15:10 ET, or 12:40 ET when the
 # market shuts at 13:00). Does nothing otherwise.
 on:
-  schedule:
-    - cron: "20,40 19,20 * * 1-5"   # covers ~15:20-15:40 ET in winter and summer
-    - cron: "45,52 16,17 * * 1-5"   # covers ~12:45-12:52 ET for early-close days
   workflow_dispatch:
 
 concurrency:

@@ -39,6 +39,10 @@ from zoneinfo import ZoneInfo
 
 NY = ZoneInfo("America/New_York")
 
+# Paused 2026-12-26: no edge over five years (memory/backtest.md). trend.py now uses this
+# account, so `flatten` or `loop` here would sell its holdings. Leave this True.
+PAUSED = True
+
 # ---- Rules (edit here) ----
 WATCHLIST = ["SPY", "QQQ", "AAPL", "MSFT", "NVDA", "AMZN", "META", "GOOGL", "TSLA", "AMD"]
 OR_MINUTES = 15
@@ -408,6 +412,9 @@ def main():
     ap = argparse.ArgumentParser(description="Paper-only ORB day-trading bot")
     ap.add_argument("cmd", choices=["run", "loop", "flatten", "status", "scan"])
     args = ap.parse_args()
+    if PAUSED and args.cmd in ("run", "loop", "flatten"):
+        out({"ok": True, "action": "none", "why": "day bot paused; this account belongs to trend.py"})
+        return
     tc, data = clients()
     try:
         {"run": cmd_run, "loop": cmd_loop, "flatten": cmd_flatten,

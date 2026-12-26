@@ -1,0 +1,26 @@
+name: Backtest ETF trend rule
+
+# Manual: tests trend.py's rule against its fixed pass mark, into memory/trend-backtest.md.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt yfinance
+      - run: python trend_backtest.py
+      - name: Save results
+        run: |
+          git config user.name "backtest-bot"
+          git config user.email "backtest-bot@users.noreply.github.com"
+          git add memory/trend-backtest.md
+          git commit -m "ETF trend backtest results" || exit 0
+          git pull --rebase -q && git push
