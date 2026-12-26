@@ -108,3 +108,9 @@ Results from here on are not strictly comparable with earlier ones:
 - Account: closed and open trades made about +$7.70; the same dollars in SPY over the same days would have made about +$0.23. Only ~42% of the account was invested on average, so part of the early "lead" over SPY was just holding cash while it fell.
 - Correction on the day bot: on Dec 22 filter set F was adopted as "better in both halves, probably not luck". Both halves were part of the year F was chosen on. On the four earlier, unseen years F lost 11.5% (572 trades). Over five years: F -2.0%, old rule -21.3%, SPY +55.8%.
 - New: disclosures.py (official House filings, fixed score), picks.csv (taken and skipped), scorecard.py (weekly), max 2 holdings per industry, "already ran 15%" limit. Hard limits and the -8%/+15% exits unchanged.
+
+## 2026-12-26 21:20 (JST) — day bot paused, replacement rejected (no trades)
+- Day bot paused at the user's request: schedules removed, and `PAUSED` in daytrade.py blocks manual starts.
+- ETF trend rule tested as its replacement. Rule and pass mark were committed before the first run. Aug 2008–Dec 2026: rule +9.1%/yr with a worst drop of -25.6%; SPY +12.1%/yr with -47.2%. FAIL: the drop was small enough, but it needed to be within 1 point a year of SPY and was 3 behind.
+- The 6-month version did slightly better (+10.1%/yr) but also misses the pass mark, and switching to it after seeing results is the mistake made on Dec 22.
+- Second account stays in cash.

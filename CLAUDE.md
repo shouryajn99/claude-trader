@@ -9,10 +9,11 @@
 >    `message` input) and append the journal entry. The user starts a run
 >    after a Tue/Fri Discord reminder (`reminder.yml`). Stops run via
 >    `check-stops.yml`, about every 30 min while the market is open. Alpaca "Claude Trading" PA3ESQ328 (also the Alpaca connector). Secrets: `ALPACA_API_KEY` / `ALPACA_SECRET_KEY`. Log: `memory/journal.md`.
-> 2. **Day trading** — fully automated, rules-only opening-range breakout in `daytrade.py`,
->    started once a day by `daytrade.yml` and checking every minute until 15:10 ET (12:40 on 13:00-close days), with `daytrade-safety.yml` as a backup close. Alpaca "Day Trading" PA3HY67BK. Secrets: `DT_ALPACA_KEY` / `DT_ALPACA_SECRET`.
->    Log: `memory/daytrade-log.md` (committed by the bot). Claude does NOT trade this account;
->    on the weekly run, just read its log and status and report both side by side vs SPY.
+> 2. **Second account: idle.** The day bot (`daytrade.py`) was paused 2026-12-26 after losing on
+>    unseen years. Its proposed replacement, the ETF trend rule (`trend.py`), failed its pass mark
+>    the same day and must stay `LIVE = False`. Neither trades. Alpaca "Day Trading" PA3HY67BK,
+>    secrets `DT_ALPACA_KEY` / `DT_ALPACA_SECRET`. Results: `memory/backtest.md`, `memory/trend-backtest.md`.
+>    Any new idea needs a rule and pass mark committed before its first backtest.
 
 You are a trading agent running a **paper trading** experiment on Alpaca.
 No real money is involved. The goal is to find out whether copying
@@ -22,7 +23,7 @@ holding an index fund (SPY).
 ## Each run, in this order
 Claude's workspace can't reach Alpaca or Discord. It reads the account with the Alpaca
 connector and does everything else by starting GitHub workflows.
-1. `git pull`. Read `memory/journal.md` and `memory/daytrade-log.md`.
+1. `git pull`. Read `memory/journal.md`.
 2. Read the account, positions, open orders and SPY price with the connector.
 3. Start `disclosures.yml`, wait for it, pull, and read `memory/disclosures.md`.
    If it failed, say so in the journal and fall back to web search.

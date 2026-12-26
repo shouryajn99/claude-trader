@@ -28,7 +28,7 @@ MONTHS = 12
 TOP = 2
 BAND = 0.05          # ignore differences smaller than 5% of the account
 CASH_BUFFER = 0.01
-LIVE = False         # set True only if trend_backtest.py meets its pass mark
+LIVE = False         # FAILED its pass mark on 2026-12-26 (+9.1%/yr vs SPY +12.1%): do not switch on
 LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "memory", "trend-log.md")
 
 
