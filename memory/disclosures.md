@@ -1,5 +1,7 @@
 # House filings scan, 2026-12-30
 
+Newest filing in the House index: **2026-12-28**. Later filings are NOT covered: search the web for them.
+
 49 trade reports filed in the last 30 days, 377 plain-stock trades read. House only: check Senate filings separately. Scoring rule: see disclosures.py.
 
 | Stock | Score | Verdict | Buyers | Largest | Newest trade | Price since | Why |
