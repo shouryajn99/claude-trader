@@ -1,6 +1,6 @@
-# House filings scan, 2026-12-29
+# House filings scan, 2026-12-30
 
-48 trade reports filed in the last 30 days, 379 plain-stock trades read. House only: check Senate filings separately. Scoring rule: see disclosures.py.
+49 trade reports filed in the last 30 days, 377 plain-stock trades read. House only: check Senate filings separately. Scoring rule: see disclosures.py.
 
 | Stock | Score | Verdict | Buyers | Largest | Newest trade | Price since | Why |
 |---|---|---|---|---|---|---|---|
