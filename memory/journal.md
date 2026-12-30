@@ -114,3 +114,12 @@ Results from here on are not strictly comparable with earlier ones:
 - ETF trend rule tested as its replacement. Rule and pass mark were committed before the first run. Aug 2008–Dec 2026: rule +9.1%/yr with a worst drop of -25.6%; SPY +12.1%/yr with -47.2%. FAIL: the drop was small enough, but it needed to be within 1 point a year of SPY and was 3 behind.
 - The 6-month version did slightly better (+10.1%/yr) but also misses the pass mark, and switching to it after seeing results is the mistake made on Dec 22.
 - Second account stays in cash.
+
+## 2026-12-30 15:40 (JST)
+- Account: equity $207.19, cash $125.62 — MSFT +0.7%, PEP +3.4%
+- Stops triggered: none
+- New disclosures found: House index current to Dec 28. MPC (Rep. David Taylor, $1K–15K, Dec 21, filed Dec 28) scored -1: Rep. Newhouse sold it Dec 11. Senate: Sen. Boozman's Dec 22 filing (CVS, SYY, COF, GNRC, MSI, BABA, GOOGL, NVDA, all $1K–15K) scored together with House trades: best was GOOGL at 2, and the filing is over 7 days old. No other recent Senate purchases found, but the web search is not exhaustive.
+- Actions: none. MSFT is the only stock at 3+, is already held, and has no new filing.
+- Reasoning: nothing reached BUYABLE; holiday weeks are thin
+- Tooling: scan now shows how fresh the House index is and saves its trades (house-trades.csv)
+- SPY since start: -0.42% ($736.11) | Portfolio since start: +3.60% | Invested now: 39%

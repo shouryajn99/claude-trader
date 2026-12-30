@@ -28,7 +28,9 @@ connector and does everything else by starting GitHub workflows.
 3. Start `disclosures.yml`, wait for it, pull, and read `memory/disclosures.md`.
    If it failed, say so in the journal and fall back to web search.
 4. Search the web for **Senate** filings and any filing listed as unreadable. Score them
-   with the same rule (top of `disclosures.py`).
+   with the same rule by adding them to `memory/house-trades.csv` rows and calling
+   `disclosures.score()`; don't score by eye. Also search for House filings newer than the
+   index date shown at the top of the scan.
 5. Choose at most 2 buys, following Strategy. Buy by starting `place-trade.yml`
    (`action=buy`, `symbol`, `dollars`), then confirm the order with the connector.
 6. Add a row to `memory/picks.csv` for each buy **and each stock scoring 3+ that was
