@@ -136,7 +136,9 @@ def fetch(today):
 
 
 def render(today, index, trades, rows, unread):
+    newest = max((f["filed"] for f in index if f["filed"]), default="none")
     L = [f"# House filings scan, {today}", "",
+         f"Newest filing in the House index: **{newest}**. Later filings are NOT covered: search the web for them.", "",
          f"{len(index)} trade reports filed in the last {LOOKBACK} days, {len(trades)} plain-stock trades read. "
          "House only: check Senate filings separately. Scoring rule: see disclosures.py.", "",
          "| Stock | Score | Verdict | Buyers | Largest | Newest trade | Price since | Why |",
@@ -153,12 +155,20 @@ def render(today, index, trades, rows, unread):
     return "\n".join(L) + "\n"
 
 
+def debug_recent(index, trades):
+    """Printed to the run log only: the ten newest filings and how many stock trades each gave."""
+    for f in sorted(index, key=lambda f: f["filed"] or "", reverse=True)[:10]:
+        n = sum(t["filed"] == f["filed"] and f["last"] in t["member"] for t in trades)
+        print(f"{f['filed']} {f['name']} doc {f['doc_id']}: {n} stock trades read")
+
+
 def main():
     today = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else date.today()
     index, reports, unread = fetch(today)
     if index and not reports:
         sys.exit("Every filing failed to parse: the format or the site changed.")
     trades = flatten(reports)
+    debug_recent(index, trades)
     rows = score(trades, today)
     add_runups(rows, today)
     text = render(today, index, trades, rows, unread)
