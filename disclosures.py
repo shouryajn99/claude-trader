@@ -22,6 +22,7 @@ Buyable = score 3+, a purchase filed in the last 7 days, and price not up more t
 
 Usage: python disclosures.py [YYYY-MM-DD]
 """
+import csv
 import os
 import re
 import sys
@@ -36,6 +37,7 @@ MAX_LAG = 60   # days from trade to filing
 BUY_SCORE = 3
 MAX_RUNUP = 0.15
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "memory", "disclosures.md")
+TRADES = os.path.join(os.path.dirname(OUT), "house-trades.csv")
 ptr.UA = "claude-trader (+https://github.com/shouryajn99/claude-trader)"
 
 
@@ -162,6 +164,14 @@ def debug_recent(index, trades):
         print(f"{f['filed']} {f['name']} doc {f['doc_id']}: {n} stock trades read")
 
 
+def save_trades(trades):
+    """Every trade the score used, so a run can add Senate trades and re-score with score()."""
+    with open(TRADES, "w", newline="") as f:
+        w = csv.DictWriter(f, ["member", "filed", "ticker", "side", "traded", "low", "amount", "bulk"])
+        w.writeheader()
+        w.writerows(sorted(trades, key=lambda t: (t["filed"], t["member"], t["ticker"], t["traded"]), reverse=True))
+
+
 def main():
     today = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else date.today()
     index, reports, unread = fetch(today)
@@ -169,6 +179,7 @@ def main():
         sys.exit("Every filing failed to parse: the format or the site changed.")
     trades = flatten(reports)
     debug_recent(index, trades)
+    save_trades(trades)
     rows = score(trades, today)
     add_runups(rows, today)
     text = render(today, index, trades, rows, unread)
