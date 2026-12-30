@@ -1,0 +1,378 @@
+member,filed,ticker,side,traded,low,amount,bulk
+David J. Taylor,2026-12-28,MPC,buy,2026-12-21,1001,"$1,001 - $15,000",False
+Dwight Evans,2026-12-23,NVDA,sell,2026-12-11,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,XYZ,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,XOM,sell,2026-11-25,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,XEL,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,XEL,buy,2026-11-12,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,WELL,buy,2026-11-12,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,WDC,sell,2026-11-25,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,WDC,buy,2026-10-31,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,VYLR,sell,2026-11-25,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,VRSN,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,UL,sell,2026-11-25,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,TOST,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,STX,buy,2026-11-12,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,SPCX,sell,2026-11-16,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,SPCX,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,SPCX,buy,2026-10-30,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,SPCX,buy,2026-10-26,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,SNDK,sell,2026-11-25,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,SKHY,sell,2026-10-30,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,SFM,sell,2026-11-25,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,RVMD,buy,2026-10-30,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,ROIV,buy,2026-11-12,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,PLTR,buy,2026-10-30,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,PH,buy,2026-10-30,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,PG,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,PCG,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,OKTA,sell,2026-10-30,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,OKE,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,NVDA,sell,2026-11-30,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,NVDA,sell,2026-11-25,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,NVDA,buy,2026-11-12,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,NVDA,buy,2026-11-09,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,NRG,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,MU,sell,2026-11-25,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,MTSI,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,MSI,sell,2026-10-30,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,MSFT,buy,2026-11-12,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,MRVL,sell,2026-10-30,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,MRNA,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,MRK,sell,2026-10-30,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,META,buy,2026-11-12,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,META,buy,2026-11-09,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,LRCX,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,LAMR,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,KNX,sell,2026-10-30,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,INTC,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,IMO,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,GOOG,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,GFS,sell,2026-11-25,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,FSNUY,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,FPS,sell,2026-11-25,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,FPS,buy,2026-10-30,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,F,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,ESLOY,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,ES,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,DIS,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,DELL,sell,2026-10-30,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,DAL,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,CMS,buy,2026-11-12,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,CIEN,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,CEG,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,CAT,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,CAH,buy,2026-10-30,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,BMY,buy,2026-10-30,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,BIIB,sell,2026-11-25,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,AVGO,sell,2026-10-30,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,APP,buy,2026-11-12,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,ANT,buy,2026-11-30,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,AMD,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,AMD,buy,2026-11-12,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,AMAT,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,ALNY,sell,2026-11-25,1001,"$1,001 - $15,000",False
+Lucia Kay McBath,2026-12-22,AEP,buy,2026-10-30,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,ACN,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Lucia Kay McBath,2026-12-22,ABNB,buy,2026-11-12,1001,"$1,001 - $15,000",True
+Kevin Hern,2026-12-22,XOM,sell,2026-12-17,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,XOM,sell,2026-12-15,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,WMT,sell,2026-12-17,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,WMT,sell,2026-11-30,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,WMB,sell,2026-12-17,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,WELL,sell,2026-12-17,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,WELL,sell,2026-11-30,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,V,sell,2026-12-17,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,V,sell,2026-11-30,15001,"$15,001 -",False
+Kevin Hern,2026-12-22,TXN,sell,2026-12-11,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,TXN,sell,2026-11-27,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,TJX,sell,2026-11-27,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,TJX,sell,2026-11-27,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,STX,sell,2026-12-15,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,STX,sell,2026-11-30,1001,"$1,001 - $15,000",False
+Kevin Hern,2026-12-22,ROK,sell,2026-12-15,100001,"$100,001 - $250,000",False
+Kevin Hern,2026-12-22,ROK,sell,2026-12-14,100001,"$100,001 - $250,000",False
+Kevin Hern,2026-12-22,ROK,sell,2026-11-27,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,ROK,sell,2026-11-27,100001,"$100,001 - $250,000",False
+Kevin Hern,2026-12-22,PWR,sell,2026-12-14,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,PSX,sell,2026-12-15,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,ORLY,sell,2026-12-17,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,OKE,sell,2026-12-15,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,OGE,sell,2026-12-17,1001,"$1,001 - $15,000",False
+Kevin Hern,2026-12-22,OGE,sell,2026-11-30,1001,"$1,001 - $15,000",False
+Kevin Hern,2026-12-22,MSFT,sell,2026-12-15,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,LOW,sell,2026-12-15,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,LOW,sell,2026-12-14,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,KO,sell,2026-12-17,1001,"$1,001 - $15,000",False
+Kevin Hern,2026-12-22,JPM,sell,2026-12-15,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,JPM,sell,2026-12-14,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,INTC,sell,2026-12-11,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,INTC,sell,2026-11-27,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,HD,sell,2026-11-27,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,ETN,sell,2026-12-15,1001,"$1,001 - $15,000",False
+Kevin Hern,2026-12-22,ETN,sell,2026-11-30,1001,"$1,001 - $15,000",False
+Kevin Hern,2026-12-22,CVX,sell,2026-12-17,1001,"$1,001 - $15,000",False
+Kevin Hern,2026-12-22,CVX,sell,2026-12-15,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,CVX,sell,2026-11-30,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,CSX,sell,2026-12-17,1001,"$1,001 - $15,000",False
+Kevin Hern,2026-12-22,CSX,sell,2026-11-30,1001,"$1,001 - $15,000",False
+Kevin Hern,2026-12-22,COST,sell,2026-12-17,1001,"$1,001 - $15,000",False
+Kevin Hern,2026-12-22,CMI,sell,2026-12-17,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,CMI,sell,2026-12-14,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,CDNS,sell,2026-11-27,15001,"$15,001 - $50,000",False
+Kevin Hern,2026-12-22,BOKF,sell,2026-12-17,1001,"$1,001 - $15,000",False
+Kevin Hern,2026-12-22,BOKF,sell,2026-11-30,1001,"$1,001 - $15,000",False
+Kevin Hern,2026-12-22,ASML,sell,2026-12-15,15001,"$15,001 - $50,000",False
+Byron Donalds,2026-12-22,DXCM,buy,2026-11-10,1001,"$1,001 - $15,000",False
+Byron Donalds,2026-12-22,DXCM,buy,2026-11-10,1001,"$1,001 - $15,000",False
+Jared Moskowitz,2026-12-21,UNH,sell,2026-11-06,1001,"$1,001 - $15,000",False
+Jared Moskowitz,2026-12-21,TRV,buy,2026-11-27,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,TRV,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,TRV,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,TRV,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,SPCX,buy,2026-11-27,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,SPCX,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,SPCX,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,SEIC,buy,2026-11-27,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,SEIC,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,SEIC,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,PANW,buy,2026-11-27,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,PANW,buy,2026-11-27,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,MNST,buy,2026-11-06,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,LUMN,sell,2026-11-06,1001,"$1,001 - $15,000",False
+Jared Moskowitz,2026-12-21,KO,buy,2026-11-27,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,KO,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,HONA,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Jared Moskowitz,2026-12-21,HONA,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Jared Moskowitz,2026-12-21,HONA,sell,2026-11-06,1001,"$1,001 - $15,000",False
+Jared Moskowitz,2026-12-21,HCA,buy,2026-11-06,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,GOOG,buy,2026-11-06,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,CTAS,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,CRM,sell,2026-11-06,1001,"$1,001 - $15,000",False
+Jared Moskowitz,2026-12-21,CASY,buy,2026-11-27,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,CASY,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,CASY,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,BRK.B,buy,2026-11-06,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,AXP,buy,2026-11-06,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,AVGO,sell,2026-11-06,15001,"$15,001 - $50,000",False
+Jared Moskowitz,2026-12-21,ANT,buy,2026-11-27,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,ANT,buy,2026-11-27,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,ANT,buy,2026-11-25,1001,"$1,001 - $15,000",True
+Jared Moskowitz,2026-12-21,AMZN,sell,2026-11-06,100001,"$100,001 - $250,000",False
+Jared Moskowitz,2026-12-21,AMZN,sell,2026-11-06,1001,"$1,001 - $15,000",False
+Jared Moskowitz,2026-12-21,AMAT,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Jared Moskowitz,2026-12-21,AMAT,sell,2026-11-06,1001,"$1,001 - $15,000",False
+John James,2026-12-18,ANT,buy,2026-11-19,1001,"$1,001 - $15,000",False
+Dan Newhouse,2026-12-18,VRT,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,VMRK,sell,2026-12-11,1001,"$1,001 - $15,000",False
+Dan Newhouse,2026-12-18,QCOM,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,PANW,sell,2026-12-11,1001,"$1,001 - $15,000",False
+Dan Newhouse,2026-12-18,NVDA,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,NKE,sell,2026-12-11,1001,"$1,001 - $15,000",False
+Dan Newhouse,2026-12-18,MPC,sell,2026-12-11,1001,"$1,001 - $15,000",False
+Dan Newhouse,2026-12-18,GEV,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,EVRG,sell,2026-12-11,1001,"$1,001 - $15,000",False
+Dan Newhouse,2026-12-18,ETN,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,DHR,sell,2026-12-11,1001,"$1,001 - $15,000",False
+Dan Newhouse,2026-12-18,DELL,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,DECK,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,CEG,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,CAT,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,BKR,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,BKNG,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,AXP,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,AVGO,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,AMD,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,AMAT,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,ALB,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,AEIS,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,AEE,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,ADSK,buy,2026-12-11,1001,"$1,001 - $15,000",True
+Dan Newhouse,2026-12-18,ACN,sell,2026-12-11,1001,"$1,001 - $15,000",False
+Dan Newhouse,2026-12-18,AAPL,sell,2026-12-11,1001,"$1,001 - $15,000",False
+Thomas H. Kean,2026-12-17,TLN,buy,2026-11-10,1001,"$1,001 - $15,000",False
+Thomas H. Kean,2026-12-17,SYK,sell,2026-11-30,1001,"$1,001 - $15,000",False
+Thomas H. Kean,2026-12-17,NVT,sell,2026-11-03,1001,"$1,001 - $15,000",False
+Thomas H. Kean,2026-12-17,MTZ,buy,2026-11-03,1001,"$1,001 - $15,000",False
+Thomas H. Kean,2026-12-17,FIS,sell,2026-11-10,1001,"$1,001 - $15,000",False
+Thomas H. Kean,2026-12-17,ESAB,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Thomas H. Kean,2026-12-17,AKAM,buy,2026-11-25,1001,"$1,001 - $15,000",False
+Mark Messmer,2026-12-16,SVBT,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Grace Meng,2026-12-16,LHX,sell,2026-11-16,1001,"$1,001 - $15,000",False
+Grace Meng,2026-12-16,GOOGL,buy,2026-11-20,1001,"$1,001 - $15,000",False
+Grace Meng,2026-12-16,GOOGL,buy,2026-11-20,1001,"$1,001 - $15,000",False
+William R. Timmons,2026-12-15,SPCX,sell,2026-11-17,50001,"$50,001 - $100,000",False
+Josh Gottheimer,2026-12-15,UTZ,sell,2026-11-23,1001,"$1,001 - $15,000",False
+Josh Gottheimer,2026-12-15,MSFT,buy,2026-11-11,50001,"$50,001 - $100,000",False
+Josh Gottheimer,2026-12-15,MSFT,sell,2026-11-11,15001,"$15,001 - $50,000",False
+Josh Gottheimer,2026-12-15,CBZ,sell,2026-11-03,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,YETI,buy,2026-11-12,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,WUXIF,buy,2026-11-13,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,WFC,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,WDC,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,WDAY,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,VZ,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,VRT,sell,2026-11-09,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,VLTO,sell,2026-11-17,15001,"$15,001 - $50,000",False
+Gilbert Cisneros,2026-12-15,UTZ,sell,2026-11-23,15001,"$15,001 - $50,000",False
+Gilbert Cisneros,2026-12-15,UFPI,buy,2026-12-01,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,TTWO,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,TSLA,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,TDY,sell,2026-11-23,15001,"$15,001 - $50,000",False
+Gilbert Cisneros,2026-12-15,SKYD,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,SHAK,buy,2026-12-01,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,RVTY,sell,2026-11-17,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,PWR,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,PODD,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,PBT,buy,2026-11-23,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,OKTA,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,NWS,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,NVS,buy,2026-11-23,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,NVDA,sell,2026-11-20,15001,"$15,001 - $50,000",False
+Gilbert Cisneros,2026-12-15,NVDA,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,NVDA,sell,2026-11-13,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,NHI,buy,2026-11-12,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,NEO,buy,2026-11-12,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,MRVL,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,MRNA,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,MRAAF,sell,2026-11-13,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,MOS,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,MOG.A,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,LITE,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,KMX,buy,2026-11-17,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,KLAC,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,IP,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,IBM,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,HOOD,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,GIS,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,FOXA,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,FIS,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,FINMF,sell,2026-11-27,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,FDS,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,ETN,sell,2026-12-01,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,ENPH,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,EIX,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,DSGX,buy,2026-12-01,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,DSGX,buy,2026-11-12,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,DELL,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,DB,buy,2026-11-17,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,CYTK,buy,2026-12-01,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,CSCO,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,CRWD,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,COST,buy,2026-11-09,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,COO,buy,2026-11-17,15001,"$15,001 - $50,000",True
+Gilbert Cisneros,2026-12-15,COMP,buy,2026-12-01,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,COIN,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,COHR,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,CMCSA,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,CHGCF,buy,2026-11-13,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,CF,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,CECO,sell,2026-11-12,15001,"$15,001 - $50,000",False
+Gilbert Cisneros,2026-12-15,BOOT,buy,2026-12-01,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,BNS,buy,2026-12-01,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,BE,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,BE,sell,2026-11-09,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,AZTA,buy,2026-12-01,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,ARE,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,APP,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,ANET,sell,2026-11-20,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,ANET,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,AMD,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Gilbert Cisneros,2026-12-15,ALKT,sell,2026-11-05,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,AEIS,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Gilbert Cisneros,2026-12-15,ADBE,sell,2026-11-12,15001,"$15,001 - $50,000",False
+Gilbert Cisneros,2026-12-15,ACN,buy,2026-11-20,1001,"$1,001 - $15,000",True
+Jonathan Jackson,2026-12-14,WMB,sell,2026-11-30,1001,"$1,001 - $15,000",False
+Jonathan Jackson,2026-12-14,PANW,buy,2026-11-19,15001,"$15,001 - $50,000",False
+Jonathan Jackson,2026-12-14,PANW,buy,2026-11-17,50001,"$50,001 - $100,000",False
+Jonathan Jackson,2026-12-14,NVDA,sell,2026-11-02,15001,"$15,001 - $50,000",False
+Jonathan Jackson,2026-12-14,GH,sell,2026-11-17,15001,"$15,001 - $50,000",False
+Jonathan Jackson,2026-12-14,ELF,buy,2026-11-30,1001,"$1,001 - $15,000",False
+Jonathan Jackson,2026-12-14,DDOG,sell,2026-11-17,15001,"$15,001 - $50,000",False
+Jonathan Jackson,2026-12-14,C,sell,2026-11-30,1001,"$1,001 - $15,000",False
+Jake Auchincloss,2026-12-10,STT,sell,2026-11-17,50001,"$50,001 - $100,000",False
+David J. Taylor,2026-12-10,T,sell,2026-12-09,1001,"$1,001 - $15,000",False
+David J. Taylor,2026-12-10,T,sell,2026-12-09,1001,"$1,001 - $15,000",False
+David J. Taylor,2026-12-10,JPM,buy,2026-12-09,1001,"$1,001 - $15,000",False
+David J. Taylor,2026-12-10,JPM,buy,2026-12-09,1001,"$1,001 - $15,000",False
+Maria Elvira Salazar,2026-12-08,PFE,buy,2026-11-05,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,PFE,buy,2026-11-05,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,NVDA,buy,2026-11-30,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,NVDA,buy,2026-11-10,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,NVDA,buy,2026-11-10,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,MSFT,buy,2026-11-05,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,MRVL,buy,2026-11-11,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,MMM,buy,2026-11-05,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,MMM,buy,2026-11-05,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,META,buy,2026-11-30,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,META,buy,2026-11-05,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,GWW,buy,2026-11-05,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,GLW,sell,2026-11-30,1001,"$1,001 - $15,000",False
+Maria Elvira Salazar,2026-12-08,GEHC,buy,2026-11-05,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,GEHC,buy,2026-11-05,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,BEP,buy,2026-11-30,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,AMZN,buy,2026-11-05,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,AMZN,buy,2026-11-05,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,AAPL,buy,2026-11-05,1001,"$1,001 - $15,000",True
+Maria Elvira Salazar,2026-12-08,AAPL,buy,2026-11-05,1001,"$1,001 - $15,000",True
+John J McGuire,2026-12-08,NVDA,sell,2026-11-12,1001,"$1,001 - $15,000",False
+John J McGuire,2026-12-08,MU,buy,2026-11-12,1001,"$1,001 - $15,000",False
+John J McGuire,2026-12-08,MSFT,buy,2026-11-20,1001,"$1,001 - $15,000",False
+John J McGuire,2026-12-08,AVGO,buy,2026-11-12,1001,"$1,001 - $15,000",False
+John J McGuire,2026-12-08,AMZN,buy,2026-11-20,1001,"$1,001 - $15,000",False
+Daniel Goldman,2026-12-07,TBLA,sell,2026-11-16,1001,"$1,001 - $15,000",False
+Carol Devine Miller,2026-12-07,SPGI,buy,2026-11-02,15001,"$15,001 - $50,000",False
+Carol Devine Miller,2026-12-07,EOG,sell,2026-11-02,1001,"$1,001 - $15,000",False
+Carol Devine Miller,2026-12-07,CVX,sell,2026-11-02,15001,"$15,001 - $50,000",False
+Mike Kelly,2026-12-04,MCD,sell,2026-11-12,1001,"$1,001 - $15,000",False
+Lloyd Doggett,2026-12-04,PG,buy,2026-11-16,1001,"$1,001 - $15,000",False
+Greg Steube,2026-12-04,PNFP,sell,2026-10-29,15001,"$15,001 - $50,000",False
+Harriet Hageman,2026-12-03,UNP,sell,2026-11-24,1001,"$1,001 - $15,000",False
+Harriet Hageman,2026-12-03,TGT,sell,2026-11-24,1001,"$1,001 - $15,000",False
+Harriet Hageman,2026-12-03,PEP,buy,2026-11-09,15001,"$15,001 - $50,000",False
+Harriet Hageman,2026-12-03,PEP,buy,2026-11-09,1001,"$1,001 - $15,000",False
+Harriet Hageman,2026-12-03,MRVL,sell,2026-11-17,1001,"$1,001 - $15,000",False
+Harriet Hageman,2026-12-03,LYB,sell,2026-11-24,1001,"$1,001 - $15,000",False
+Harriet Hageman,2026-12-03,LLY,buy,2026-11-17,1001,"$1,001 - $15,000",False
+Harriet Hageman,2026-12-03,CVS,sell,2026-11-09,1001,"$1,001 - $15,000",False
+Harriet Hageman,2026-12-03,CVS,sell,2026-11-09,15001,"$15,001 - $50,000",False
+Harriet Hageman,2026-12-03,CSCO,sell,2026-11-24,1001,"$1,001 - $15,000",False
+Debbie Dingell,2026-12-02,KO,sell,2026-11-23,15001,"$15,001 - $50,000",False
+William R. Keating,2026-12-01,VRTX,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,URI,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,UNH,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,TMO,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,TJX,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,TDG,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,QCOM,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,PNC,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,PG,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,PEP,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,PANW,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,NOW,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,NOC,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,MSFT,sell,2026-11-06,15001,"$15,001 - $50,000",False
+William R. Keating,2026-12-01,MRK,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,MCO,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,MCK,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,MA,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,LOW,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,LIN,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,KLAC,sell,2026-11-06,15001,"$15,001 - $50,000",False
+William R. Keating,2026-12-01,KKR,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,JPM,sell,2026-11-06,15001,"$15,001 - $50,000",False
+William R. Keating,2026-12-01,J,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,ISRG,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,INTU,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,ICE,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,GOOGL,sell,2026-11-06,15001,"$15,001 - $50,000",False
+William R. Keating,2026-12-01,FISV,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,CSGP,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,CDW,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,CACI,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,BJ,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,AZO,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,ARMK,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,AMZN,sell,2026-11-06,15001,"$15,001 - $50,000",False
+William R. Keating,2026-12-01,AMH,sell,2026-11-06,1001,"$1,001 - $15,000",False
+William R. Keating,2026-12-01,ACN,sell,2026-11-06,1001,"$1,001 - $15,000",False
