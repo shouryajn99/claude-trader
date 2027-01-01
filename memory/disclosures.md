@@ -1,14 +1,14 @@
-# House filings scan, 2026-12-30
+# House filings scan, 2027-01-01
 
-Newest filing in the House index: **2026-12-28**. Later filings are NOT covered: search the web for them.
+Newest filing in the House index: **2026-12-30**. Later filings are NOT covered: search the web for them.
 
-49 trade reports filed in the last 30 days, 377 plain-stock trades read. House only: check Senate filings separately. Scoring rule: see disclosures.py.
+48 trade reports filed in the last 30 days, 339 plain-stock trades read. House only: check Senate filings separately. Scoring rule: see disclosures.py.
 
 | Stock | Score | Verdict | Buyers | Largest | Newest trade | Price since | Why |
 |---|---|---|---|---|---|---|---|
 | MSFT | 3 | no: nothing filed in 7 days | John J McGuire, Josh Gottheimer, Lucia Kay McBath, Maria Elvira Salazar | $50,001 - $100,000 | 2026-11-20 |  | +2 2 buyers, +1 $15K+ |
-| ANT | 1 | no: score | Jared Moskowitz, John James, Lucia Kay McBath | $1,001 - $15,000 | 2026-11-30 |  | +1 traded within 30d |
-| ELF | 1 | no: score | Jonathan Jackson | $1,001 - $15,000 | 2026-11-30 |  | +1 traded within 30d |
+| PANW | 1 | no: score | Jared Moskowitz, Jonathan Jackson | $50,001 - $100,000 | 2026-11-27 |  | +1 $15K+ |
+| PEP | 1 | no: score | Harriet Hageman | $15,001 - $50,000 | 2026-11-09 |  | +1 $15K+ |
 | SPGI | 1 | no: score | Carol Devine Miller | $15,001 - $50,000 | 2026-11-02 |  | +1 $15K+ |
 
 108 other bought stocks scored too low to list.
@@ -25,4 +25,3 @@ Newest filing in the House index: **2026-12-28**. Later filings are NOT covered:
 - 2026-12-03 Hon. Harold Dallas Rogers: https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116423.pdf
 - 2026-12-03 Hon. Harold Dallas Rogers: https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116422.pdf
 - 2026-12-03 Hon. Harold Dallas Rogers: https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116421.pdf
-- 2026-11-30 Hon. Sam T. Liccardo: https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116426.pdf
